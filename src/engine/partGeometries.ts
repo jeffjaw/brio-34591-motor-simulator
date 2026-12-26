@@ -85,131 +85,268 @@ function createPerforatedStrip(
   return group;
 }
 
+/** Helper: rounded triangle shape for BRIO motor Forward/Reverse top push-buttons */
+function createRoundedTriangleExtrude(dir: 1 | -1): THREE.ExtrudeGeometry {
+  const s = new THREE.Shape();
+  const r = 0.045;
+  if (dir === 1) {
+    // Points toward +X
+    s.moveTo(-0.14, -0.17 + r);
+    s.quadraticCurveTo(-0.14, -0.17, -0.10, -0.16);
+    s.lineTo(0.16, -0.025);
+    s.quadraticCurveTo(0.20, 0, 0.16, 0.025);
+    s.lineTo(-0.10, 0.16);
+    s.quadraticCurveTo(-0.14, 0.17, -0.14, 0.17 - r);
+    s.closePath();
+  } else {
+    // Points toward -X
+    s.moveTo(0.14, -0.17 + r);
+    s.quadraticCurveTo(0.14, -0.17, 0.10, -0.16);
+    s.lineTo(-0.16, -0.025);
+    s.quadraticCurveTo(-0.20, 0, -0.16, 0.025);
+    s.lineTo(0.10, 0.16);
+    s.quadraticCurveTo(0.14, 0.17, 0.14, 0.17 - r);
+    s.closePath();
+  }
+  const geo = new THREE.ExtrudeGeometry(s, {
+    depth: 0.12,
+    bevelEnabled: true,
+    bevelThickness: 0.028,
+    bevelSize: 0.024,
+    bevelSegments: 3,
+    curveSegments: 16,
+  });
+  geo.rotateX(-Math.PI / 2);
+  geo.translate(0, -0.06, 0);
+  return geo;
+}
+
 /**
- * High-detail BRIO 34591 Blue Battery Motor Unit.
- * Features pillowed molded shell, authentic BRIO + Lightning decal plates,
- * recessed button cradle, 3-hole front mounting flange, and axle bushing collars.
+ * Museum-grade BRIO 34591 Blue Battery Motor Unit matching the exact physical toy:
+ * - Twin parallel chamfered blue outer faceplates creating open forked 3-hole brackets on BOTH ends
+ * - 12 real punched end mounting holes (3 stacked per end × front/back) with molded collars & divider ribs
+ * - Central rounded blue motor housing core sandwiched between the twin faceplates
+ * - Real punched through-axle bore at (0.35, 0, 0) with recessed hex drive bushing
+ * - Seamless front & back decal plates with punched bore cutout, slatted lightning grille & white BRIO. badge
+ * - Flush-recessed smooth-cornered geometric WHITE top push-buttons (◀ ■ ▶)
+ * - Underside battery hatch seam and stainless screw detail
  */
 function buildMotorUnit(): THREE.Group {
   const mats = getBrioMaterials();
   const group = new THREE.Group();
 
-  // Main blue pillowed shell
-  const bodyShape = new THREE.Shape();
-  const bw = 1.36;
-  const bh = 0.85;
+  const halfW = 1.66;
+  const halfH = 0.88;
   const cr = 0.28;
-  bodyShape.moveTo(-bw + cr, -bh);
-  bodyShape.lineTo(bw - cr, -bh);
-  bodyShape.quadraticCurveTo(bw, -bh, bw, -bh + cr);
-  bodyShape.lineTo(bw, bh - cr);
-  bodyShape.quadraticCurveTo(bw, bh, bw - cr, bh);
-  bodyShape.lineTo(-bw + cr, bh);
-  bodyShape.quadraticCurveTo(-bw, bh, -bw, bh - cr);
-  bodyShape.lineTo(-bw, -bh + cr);
-  bodyShape.quadraticCurveTo(-bw, -bh, -bw + cr, -bh);
 
-  // Center through-axle bore hole
-  const bore = new THREE.Path();
-  bore.absarc(0.35, 0, 0.24, 0, Math.PI * 2, true);
-  bodyShape.holes.push(bore);
+  const makeRoundedRect = (hw: number, hh: number, rad: number) => {
+    const shape = new THREE.Shape();
+    shape.moveTo(-hw + rad, -hh);
+    shape.lineTo(hw - rad, -hh);
+    shape.quadraticCurveTo(hw, -hh, hw, -hh + rad);
+    shape.lineTo(hw, hh - rad);
+    shape.quadraticCurveTo(hw, hh, hw - rad, hh);
+    shape.lineTo(-hw + rad, hh);
+    shape.quadraticCurveTo(-hw, hh, -hw, hh - rad);
+    shape.lineTo(-hw, -hh + rad);
+    shape.quadraticCurveTo(-hw, -hh, -hw + rad, -hh);
+    return shape;
+  };
 
-  const bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
-    depth: 1.44,
+  // 1. Twin Parallel Outer Blue Faceplates (front at +0.64, back at -0.64)
+  //    Each plate has 3 holes on the left end (-1.33), 3 holes on the right end (+1.33),
+  //    and the central drive-axle bore at (+0.35, 0).
+  const plateShape = makeRoundedRect(halfW, halfH, cr);
+  const endHoleXs = [-1.33, 1.33];
+  const endHoleYs = [-0.5, 0, 0.5];
+  for (const hx of endHoleXs) {
+    for (const hy of endHoleYs) {
+      const h = new THREE.Path();
+      h.absarc(hx, hy, 0.16, 0, Math.PI * 2, true);
+      plateShape.holes.push(h);
+    }
+  }
+  const plateBore = new THREE.Path();
+  plateBore.absarc(0.35, 0, 0.23, 0, Math.PI * 2, true);
+  plateShape.holes.push(plateBore);
+
+  const plateGeo = new THREE.ExtrudeGeometry(plateShape, {
+    depth: 0.16,
     bevelEnabled: true,
-    bevelThickness: 0.11,
-    bevelSize: 0.085,
-    bevelSegments: 5,
+    bevelThickness: 0.042,
+    bevelSize: 0.038,
+    bevelSegments: 4,
     curveSegments: 24,
   });
-  bodyGeo.translate(0, 0, -0.72);
-  const body = new THREE.Mesh(bodyGeo, mats.motorBlue);
-  body.castShadow = true;
-  body.receiveShadow = true;
-  group.add(body);
+  plateGeo.translate(0, 0, -0.08);
 
-  // Authentic side recessed plates with BRIO. + Lightning decal on both Z sides
-  const plateGeo = new THREE.PlaneGeometry(1.56, 0.78);
-  const frontDecal = new THREE.Mesh(plateGeo, mats.motorDecalPlate);
-  frontDecal.position.set(-0.32, 0, 0.835);
+  const frontPlate = new THREE.Mesh(plateGeo, mats.motorBlue);
+  frontPlate.position.z = 0.64;
+  frontPlate.castShadow = true;
+  frontPlate.receiveShadow = true;
+  group.add(frontPlate);
+
+  const backPlate = new THREE.Mesh(plateGeo, mats.motorBlue);
+  backPlate.position.z = -0.64;
+  backPlate.castShadow = true;
+  backPlate.receiveShadow = true;
+  group.add(backPlate);
+
+  // 2. Central Blue Motor Core Housing sandwiched between front & back plates
+  //    Leaves open daylight clevis fork slots on BOTH ends (|x| > 0.96)!
+  const coreShape = makeRoundedRect(0.98, 0.85, 0.12);
+  const coreBore = new THREE.Path();
+  coreBore.absarc(0.35, 0, 0.23, 0, Math.PI * 2, true);
+  coreShape.holes.push(coreBore);
+
+  const coreGeo = new THREE.ExtrudeGeometry(coreShape, {
+    depth: 1.16,
+    bevelEnabled: true,
+    bevelThickness: 0.04,
+    bevelSize: 0.035,
+    bevelSegments: 3,
+    curveSegments: 16,
+  });
+  coreGeo.translate(0, 0, -0.58);
+  const coreMesh = new THREE.Mesh(coreGeo, mats.motorBlue);
+  coreMesh.castShadow = true;
+  coreMesh.receiveShadow = true;
+  group.add(coreMesh);
+
+  // 3. Molded Structural Stiffening Ribs & Hole Collars on BOTH Outer Faces
+  const vRibGeo = new RoundedBoxGeometry(0.085, 1.66, 0.06, 2, 0.02);
+  const hRibGeo = new RoundedBoxGeometry(0.62, 0.065, 0.055, 2, 0.018);
+  const holeCollarGeo = new THREE.TorusGeometry(0.185, 0.024, 8, 22);
+
+  for (const side of [1, -1]) {
+    const faceZ = side * 0.768;
+
+    // Two vertical separator ribs dividing central motor box from left/right 3-hole ends
+    for (const rx of [-0.95, 0.95]) {
+      const vRib = new THREE.Mesh(vRibGeo, mats.motorBlue);
+      vRib.position.set(rx, 0, faceZ);
+      vRib.castShadow = true;
+      group.add(vRib);
+    }
+
+    // Horizontal ribs separating the 3 stacked mounting holes at both ends
+    for (const endSign of [-1, 1]) {
+      for (const ry of [-0.25, 0.25]) {
+        const hRib = new THREE.Mesh(hRibGeo, mats.motorBlue);
+        hRib.position.set(endSign * 1.28, ry, faceZ - side * 0.008);
+        group.add(hRib);
+      }
+    }
+
+    // Raised molded collars around all 6 end mounting holes on this face
+    for (const hx of endHoleXs) {
+      for (const hy of endHoleYs) {
+        const col = new THREE.Mesh(holeCollarGeo, mats.motorBlue);
+        col.position.set(hx, hy, faceZ);
+        group.add(col);
+      }
+    }
+  }
+
+  // 4. Authentic Side Artwork Decal Plates with REAL punched hole cutout around (0.35, 0)!
+  const dw = 1.72;
+  const dh = 1.52;
+  const makeDecalGeo = (mirrored: boolean) => {
+    const dShape = makeRoundedRect(dw / 2, dh / 2, 0.08);
+    const holeX = mirrored ? -0.35 : 0.35;
+    const dHole = new THREE.Path();
+    dHole.absarc(holeX, 0, 0.245, 0, Math.PI * 2, true);
+    dShape.holes.push(dHole);
+
+    const g = new THREE.ShapeGeometry(dShape, 24);
+    const pos = g.attributes.position;
+    const uv = g.attributes.uv;
+    for (let i = 0; i < pos.count; i++) {
+      const px = pos.getX(i);
+      const py = pos.getY(i);
+      const u = (px + dw / 2) / dw;
+      const v = (py + dh / 2) / dh;
+      uv.setXY(i, u, v);
+    }
+    uv.needsUpdate = true;
+    return g;
+  };
+
+  const frontDecal = new THREE.Mesh(makeDecalGeo(false), mats.motorDecalPlate);
+  frontDecal.position.set(0, 0, 0.772);
   group.add(frontDecal);
 
-  const backDecal = new THREE.Mesh(plateGeo, mats.motorDecalPlate);
+  // Back side decal (authentic BRIO 34591 battery/spec plate with bore aligned at world +0.35 X)
+  const backDecal = new THREE.Mesh(makeDecalGeo(true), mats.motorBackDecalPlate);
   backDecal.rotation.y = Math.PI;
-  backDecal.position.set(-0.32, 0, -0.835);
+  backDecal.position.set(0, 0, -0.772);
   group.add(backDecal);
 
-  // Molded slate housing seam band around top/bottom edges
-  const seamBand = new THREE.Mesh(
-    new RoundedBoxGeometry(2.45, 0.16, 1.56, 3, 0.05),
-    mats.motorSlate
-  );
-  seamBand.position.set(-0.02, -0.82, 0);
-  seamBand.castShadow = true;
-  group.add(seamBand);
-
-  // Top recessed switch bezel housing
-  const switchBezel = new THREE.Mesh(
-    new RoundedBoxGeometry(1.68, 0.14, 0.76, 3, 0.05),
-    mats.motorSlate
-  );
-  switchBezel.position.set(-0.08, 0.91, 0);
-  group.add(switchBezel);
-
-  // End 3-hole mounting flange (at -X end)
-  const flange = createPerforatedStrip(3, 0.58, 0.3, 0.14, mats.motorBlue, 'plastic');
-  flange.rotation.z = Math.PI / 2;
-  flange.position.set(-1.55, 0, 0);
-  flange.scale.set(0.66, 0.95, 1);
-  group.add(flange);
-
-  // Molded white axle collar ring + inner dark bearing sleeve around drive bore (+0.35, 0)
-  const collarGeo = new THREE.TorusGeometry(0.28, 0.065, 14, 28);
-  const collarFront = new THREE.Mesh(collarGeo, mats.whitePlastic);
-  collarFront.position.set(0.35, 0, 0.84);
-  group.add(collarFront);
-  const collarBack = collarFront.clone();
-  collarBack.position.set(0.35, 0, -0.84);
-  group.add(collarBack);
-
+  // 5. Recessed Drive-Axle Bearing Sleeve & Molded White Outer Collar at (0.35, 0)
   const innerSleeve = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.22, 0.22, 1.72, 20).rotateX(Math.PI / 2),
+    new THREE.CylinderGeometry(0.225, 0.225, 1.54, 24).rotateX(Math.PI / 2),
     mats.motorSlate
   );
   innerSleeve.position.set(0.35, 0, 0);
   group.add(innerSleeve);
 
-  // Top 3 directional control buttons (Reverse / Stop / Forward)
+  const collarGeo = new THREE.TorusGeometry(0.255, 0.036, 12, 28);
+  const collarF = new THREE.Mesh(collarGeo, mats.whitePlastic);
+  collarF.position.set(0.35, 0, 0.778);
+  group.add(collarF);
+  const collarB = collarF.clone();
+  collarB.position.set(0.35, 0, -0.778);
+  group.add(collarB);
+
+  // 6. Top Spine Recessed Button Slots + Sculpted Rounded Geometric WHITE Push-Buttons (◀ ■ ▶)
+  const topSlotRecess = new THREE.Mesh(
+    new RoundedBoxGeometry(1.58, 0.08, 0.62, 3, 0.035),
+    mats.motorSlate
+  );
+  topSlotRecess.position.set(0, 0.86, 0);
+  group.add(topSlotRecess);
+
   const btnReverse = new THREE.Mesh(
-    new THREE.ConeGeometry(0.21, 0.16, 3),
+    createRoundedTriangleExtrude(-1),
     mats.motorButtonWhite
   );
-  btnReverse.rotation.set(0, Math.PI / 2, Math.PI / 2);
-  btnReverse.scale.set(1, 1, 1.45);
-  btnReverse.position.set(-0.56, 0.98, 0);
+  btnReverse.position.set(-0.48, 0.9, 0);
   btnReverse.name = 'motor_btn_reverse';
   btnReverse.castShadow = true;
   group.add(btnReverse);
 
   const btnStop = new THREE.Mesh(
-    new RoundedBoxGeometry(0.3, 0.16, 0.46, 2, 0.04),
+    new RoundedBoxGeometry(0.32, 0.15, 0.36, 3, 0.055),
     mats.motorButtonWhite
   );
-  btnStop.position.set(-0.08, 0.97, 0);
+  btnStop.position.set(0, 0.9, 0);
   btnStop.name = 'motor_btn_stop';
   btnStop.castShadow = true;
   group.add(btnStop);
 
   const btnForward = new THREE.Mesh(
-    new THREE.ConeGeometry(0.21, 0.16, 3),
+    createRoundedTriangleExtrude(1),
     mats.motorButtonWhite
   );
-  btnForward.rotation.set(0, -Math.PI / 2, -Math.PI / 2);
-  btnForward.scale.set(1, 1, 1.45);
-  btnForward.position.set(0.4, 0.98, 0);
+  btnForward.position.set(0.48, 0.9, 0);
   btnForward.name = 'motor_btn_forward';
   btnForward.castShadow = true;
   group.add(btnForward);
+
+  // 7. Underside Battery Hatch Seam & Recessed Metallic Screw
+  const hatchSeam = new THREE.Mesh(
+    new RoundedBoxGeometry(1.55, 0.05, 0.96, 2, 0.02),
+    mats.motorSlate
+  );
+  hatchSeam.position.set(0, -0.875, 0);
+  group.add(hatchSeam);
+
+  const hatchScrew = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.085, 0.085, 0.06, 16),
+    mats.greyPlastic
+  );
+  hatchScrew.position.set(-0.62, -0.885, 0);
+  group.add(hatchScrew);
 
   return group;
 }

@@ -647,9 +647,9 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
           st.motorDir === 0 ? sharedMats.motorButtonActive : sharedMats.motorButtonWhite;
         motorButtons.fwd.material =
           st.motorDir === 1 ? sharedMats.motorButtonActive : sharedMats.motorButtonWhite;
-        motorButtons.rev.position.y = st.motorDir === -1 ? 0.92 : 0.98;
-        motorButtons.stop.position.y = st.motorDir === 0 ? 0.92 : 0.97;
-        motorButtons.fwd.position.y = st.motorDir === 1 ? 0.92 : 0.98;
+        motorButtons.rev.position.y = st.motorDir === -1 ? 0.855 : 0.9;
+        motorButtons.stop.position.y = st.motorDir === 0 ? 0.855 : 0.9;
+        motorButtons.fwd.position.y = st.motorDir === 1 ? 0.855 : 0.9;
       }
 
       // Drive kinematic motion groups

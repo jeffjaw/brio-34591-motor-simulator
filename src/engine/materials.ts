@@ -168,69 +168,255 @@ export function getRubberBumpTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-/** Authentic BRIO 34591 Motor side panel decal (Lightning icon + BRIO. wordmark + molded grooves) */
+let cachedAbsGrainBump: THREE.CanvasTexture | null = null;
+
+/** Very fine satin injection-molded ABS micro-grain bump texture for realistic toy plastic */
+export function getAbsGrainBumpTexture(): THREE.CanvasTexture {
+  if (cachedAbsGrainBump) return cachedAbsGrainBump;
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  const rand = mulberry32(4591);
+
+  ctx.fillStyle = '#808080';
+  ctx.fillRect(0, 0, size, size);
+
+  for (let i = 0; i < 8500; i++) {
+    const x = rand() * size;
+    const y = rand() * size;
+    const v = Math.floor(114 + rand() * 28);
+    ctx.fillStyle = `rgb(${v},${v},${v})`;
+    ctx.fillRect(x, y, 1.5, 1.5);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 3);
+  cachedAbsGrainBump = tex;
+  return tex;
+}
+
+/**
+ * High-accuracy BRIO 34591 Motor side graphic decal matching the real toy:
+ * Seamless Nordic cerulean blue base, white slatted cooling-grille motif with central
+ * white lightning emblem, crisp white rounded badge with blue "BRIO." wordmark,
+ * and subtle white circular accent around the drive shaft bore.
+ */
 export function getMotorSideDecalTexture(): THREE.CanvasTexture {
   if (cachedMotorDecal) return cachedMotorDecal;
-  const w = 512;
-  const h = 256;
+  const w = 1024;
+  const h = 768;
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d')!;
 
-  // Deep slate-blue recessed plate background
-  const grad = ctx.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, '#195E92');
-  grad.addColorStop(1, '#134974');
-  ctx.fillStyle = grad;
+  // Helper for rounded rect
+  const roundRect = (x: number, y: number, rw: number, rh: number, rad: number) => {
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + rw - rad, y);
+    ctx.quadraticCurveTo(x + rw, y, x + rw, y + rad);
+    ctx.lineTo(x + rw, y + rh - rad);
+    ctx.quadraticCurveTo(x + rw, y + rh, x + rw - rad, y + rh);
+    ctx.lineTo(x + rad, y + rh);
+    ctx.quadraticCurveTo(x, y + rh, x, y + rh - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  };
+
+  // Seamless BRIO Nordic cerulean blue base matching motorBlue
+  ctx.fillStyle = '#1E73B5';
   ctx.fillRect(0, 0, w, h);
 
-  // Molded subtle border recess
-  ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-  ctx.lineWidth = 8;
-  ctx.strokeRect(14, 14, w - 28, h - 28);
+  // Subtle recessed inner panel frame border
+  roundRect(14, 14, w - 28, h - 28, 32);
+  ctx.strokeStyle = 'rgba(10, 48, 82, 0.34)';
+  ctx.lineWidth = 10;
+  ctx.stroke();
 
-  // Subtle horizontal vent / molding ribs on left side
-  ctx.fillStyle = 'rgba(9, 34, 54, 0.32)';
-  for (let i = 0; i < 5; i++) {
-    ctx.fillRect(36, 42 + i * 36, 130, 14);
+  // --- LEFT-UPPER: Iconic white rounded-rect slatted cooling grille + center Lightning emblem ---
+  const gx = 52;
+  const gy = 62;
+  const gw = 532;
+  const gh = 368;
+  roundRect(gx, gy, gw, gh, 36);
+  ctx.strokeStyle = '#F7FAFD';
+  ctx.lineWidth = 13;
+  ctx.stroke();
+
+  const cx = gx + gw / 2;
+  const cy = gy + gh / 2;
+  const rows = 9;
+  const rowGap = (gh - 66) / (rows - 1);
+  ctx.fillStyle = '#F7FAFD';
+
+  for (let i = 0; i < rows; i++) {
+    const ry = gy + 33 + i * rowGap;
+    const dy = Math.abs(ry - cy);
+    const circleClear = dy < 134 ? Math.sqrt(Math.max(0, 134 * 134 - dy * dy)) : 0;
+
+    const leftEnd = cx - circleClear - 20;
+    if (leftEnd > gx + 30) {
+      roundRect(gx + 28, ry - 7, leftEnd - (gx + 28), 14, 7);
+      ctx.fill();
+    }
+    const rightStart = cx + circleClear + 20;
+    if (gx + gw - 30 > rightStart) {
+      roundRect(rightStart, ry - 7, gx + gw - 28 - rightStart, 14, 7);
+      ctx.fill();
+    }
   }
 
-  // White BRIO. wordmark on left-bottom
-  ctx.fillStyle = '#F7FAFC';
-  ctx.font = '800 50px "Plus Jakarta Sans", sans-serif';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('BRIO.', 38, 128);
-
-  // Lightning circle badge on right side
-  const cx = 370;
-  const cy = 128;
+  // Central white ring & bold lightning bolt icon
   ctx.beginPath();
-  ctx.arc(cx, cy, 74, 0, Math.PI * 2);
-  ctx.fillStyle = '#F6F9FC';
+  ctx.arc(cx, cy, 118, 0, Math.PI * 2);
+  ctx.fillStyle = '#F7FAFD';
   ctx.fill();
 
   ctx.beginPath();
-  ctx.arc(cx, cy, 60, 0, Math.PI * 2);
-  ctx.fillStyle = '#18629B';
+  ctx.arc(cx, cy, 94, 0, Math.PI * 2);
+  ctx.fillStyle = '#1E73B5';
   ctx.fill();
 
-  // Crisp white lightning bolt
   ctx.fillStyle = '#FFFFFF';
   ctx.beginPath();
-  ctx.moveTo(cx + 10, cy - 42);
-  ctx.lineTo(cx - 22, cy + 4);
-  ctx.lineTo(cx - 2, cy + 4);
-  ctx.lineTo(cx - 12, cy + 42);
-  ctx.lineTo(cx + 24, cy - 6);
-  ctx.lineTo(cx + 2, cy - 6);
+  ctx.moveTo(cx + 15, cy - 64);
+  ctx.lineTo(cx - 36, cy + 8);
+  ctx.lineTo(cx - 4, cy + 8);
+  ctx.lineTo(cx - 19, cy + 64);
+  ctx.lineTo(cx + 38, cy - 9);
+  ctx.lineTo(cx + 4, cy - 9);
   ctx.closePath();
   ctx.fill();
+
+  // --- LOWER-LEFT: Solid WHITE rounded badge with bold BRIO-blue "BRIO." wordmark ---
+  const bx = 52;
+  const by = 486;
+  const bw = 472;
+  const bh = 212;
+  roundRect(bx, by, bw, bh, 30);
+  ctx.fillStyle = '#F7FAFD';
+  ctx.fill();
+
+  ctx.fillStyle = '#1B6CAE';
+  ctx.font = '800 124px "Plus Jakarta Sans", "Arial Black", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('BRIO.', bx + bw / 2, by + bh / 2 + 5);
+
+  // --- RIGHT-CENTER: Crisp white circular printed collar around drive-axle bore (u=0.703, v=0.50 -> 720, 384) ---
+  const ax = 720;
+  const ay = 384;
+  ctx.beginPath();
+  ctx.arc(ax, ay, 148, 0, Math.PI * 2);
+  ctx.strokeStyle = '#F7FAFD';
+  ctx.lineWidth = 22;
+  ctx.stroke();
+
+  // Subtle molded vent accent bars above & below the axle collar
+  ctx.fillStyle = 'rgba(247, 250, 253, 0.32)';
+  for (let i = 0; i < 3; i++) {
+    roundRect(632, 82 + i * 38, 290, 14, 7);
+    ctx.fill();
+    roundRect(632, 610 + i * 38, 290, 14, 7);
+    ctx.fill();
+  }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
   cachedMotorDecal = tex;
+  return tex;
+}
+
+let cachedMotorBackDecal: THREE.CanvasTexture | null = null;
+
+/**
+ * Authentic BRIO 34591 Motor BACK face texture (matching motor_zoom_3.jpg):
+ * White printed axle collar on the left (u=0.297 -> x=304, y=384) and the iconic
+ * white rectangular BRIO battery/specification label on the right half.
+ */
+export function getMotorBackDecalTexture(): THREE.CanvasTexture {
+  if (cachedMotorBackDecal) return cachedMotorBackDecal;
+  const w = 1024;
+  const h = 768;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d')!;
+
+  const roundRect = (x: number, y: number, rw: number, rh: number, rad: number) => {
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + rw - rad, y);
+    ctx.quadraticCurveTo(x + rw, y, x + rw, y + rad);
+    ctx.lineTo(x + rw, y + rh - rad);
+    ctx.quadraticCurveTo(x + rw, y + rh, x + rw - rad, y + rh);
+    ctx.lineTo(x + rad, y + rh);
+    ctx.quadraticCurveTo(x, y + rh, x, y + rh - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  };
+
+  ctx.fillStyle = '#1E73B5';
+  ctx.fillRect(0, 0, w, h);
+
+  roundRect(14, 14, w - 28, h - 28, 32);
+  ctx.strokeStyle = 'rgba(10, 48, 82, 0.34)';
+  ctx.lineWidth = 10;
+  ctx.stroke();
+
+  // Left-center white axle collar (u=0.297, v=0.50 -> x=304, y=384)
+  ctx.beginPath();
+  ctx.arc(304, 384, 148, 0, Math.PI * 2);
+  ctx.strokeStyle = '#F7FAFD';
+  ctx.lineWidth = 22;
+  ctx.stroke();
+
+  // Right-side authentic white rectangular spec & battery hatch label
+  const lx = 488;
+  const ly = 72;
+  const lw = 472;
+  const lh = 624;
+  roundRect(lx, ly, lw, lh, 28);
+  ctx.fillStyle = '#F4F7FA';
+  ctx.fill();
+
+  // Header BRIO. text on spec label
+  ctx.fillStyle = '#1E293B';
+  ctx.font = '800 68px "Plus Jakarta Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('BRIO.', lx + lw / 2, ly + 84);
+
+  // Model & battery spec lines
+  ctx.fillStyle = '#475569';
+  ctx.font = '700 34px "JetBrains Mono", monospace';
+  ctx.fillText('34591 · 2×AAA 1.5V', lx + lw / 2, ly + 156);
+
+  // Subtle printed fine-print specification bars
+  ctx.fillStyle = '#94A3B8';
+  for (let i = 0; i < 8; i++) {
+    const bw = i % 3 === 2 ? lw - 120 : lw - 68;
+    roundRect(lx + 34, ly + 218 + i * 38, bw, 14, 7);
+    ctx.fill();
+  }
+
+  // Bottom CE & recycling badge icons
+  ctx.fillStyle = '#334155';
+  ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('CE   3+', lx + lw / 2, ly + 566);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  cachedMotorBackDecal = tex;
   return tex;
 }
 
@@ -292,6 +478,7 @@ export interface BrioMaterials {
   motorBlue: THREE.MeshPhysicalMaterial;
   motorSlate: THREE.MeshPhysicalMaterial;
   motorDecalPlate: THREE.MeshPhysicalMaterial;
+  motorBackDecalPlate: THREE.MeshPhysicalMaterial;
   motorButtonWhite: THREE.MeshPhysicalMaterial;
   motorButtonActive: THREE.MeshPhysicalMaterial;
   axleBlue: THREE.MeshPhysicalMaterial;
@@ -318,6 +505,8 @@ export function getBrioMaterials(): BrioMaterials {
   const woodTex = getBeechwoodTextures();
   const rubberBump = getRubberBumpTexture();
   const motorDecal = getMotorSideDecalTexture();
+  const motorBackDecal = getMotorBackDecalTexture();
+  const absGrain = getAbsGrainBumpTexture();
 
   sharedMaterials = {
     wood: new THREE.MeshPhysicalMaterial({
@@ -350,26 +539,42 @@ export function getBrioMaterials(): BrioMaterials {
       metalness: 0.0,
     }),
     motorBlue: new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#1668A6'),
-      roughness: 0.28,
-      metalness: 0.03,
-      clearcoat: 0.55,
-      clearcoatRoughness: 0.22,
-      envMapIntensity: 1.15,
+      color: new THREE.Color('#1E73B5'),
+      bumpMap: absGrain,
+      bumpScale: 0.0045,
+      roughness: 0.34,
+      metalness: 0.02,
+      clearcoat: 0.42,
+      clearcoatRoughness: 0.28,
+      envMapIntensity: 1.08,
     }),
     motorSlate: new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#223548'),
-      roughness: 0.42,
-      metalness: 0.06,
-      clearcoat: 0.25,
-      clearcoatRoughness: 0.35,
+      color: new THREE.Color('#164E7C'),
+      bumpMap: absGrain,
+      bumpScale: 0.004,
+      roughness: 0.44,
+      metalness: 0.04,
+      clearcoat: 0.22,
+      clearcoatRoughness: 0.36,
     }),
     motorDecalPlate: new THREE.MeshPhysicalMaterial({
       map: motorDecal,
-      roughness: 0.26,
+      bumpMap: absGrain,
+      bumpScale: 0.003,
+      roughness: 0.3,
       metalness: 0.02,
-      clearcoat: 0.5,
-      clearcoatRoughness: 0.22,
+      clearcoat: 0.42,
+      clearcoatRoughness: 0.26,
+      envMapIntensity: 1.05,
+    }),
+    motorBackDecalPlate: new THREE.MeshPhysicalMaterial({
+      map: motorBackDecal,
+      bumpMap: absGrain,
+      bumpScale: 0.003,
+      roughness: 0.34,
+      metalness: 0.02,
+      clearcoat: 0.32,
+      clearcoatRoughness: 0.3,
       envMapIntensity: 1.0,
     }),
     motorButtonWhite: new THREE.MeshPhysicalMaterial({
