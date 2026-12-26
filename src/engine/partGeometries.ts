@@ -818,57 +818,157 @@ export function createPartMesh(partType: string): THREE.Object3D {
 
     case 'bolt_grey': {
       const g = new THREE.Group();
-      const head = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.29, 0.29, 0.24, 6).rotateX(Math.PI / 2),
-        mats.greyPlastic
-      );
-      head.position.z = 0.46;
-      const washer = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.32, 0.32, 0.06, 20).rotateX(Math.PI / 2),
-        mats.greyPlastic
-      );
-      washer.position.z = 0.34;
-      const shaft = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.145, 0.145, 1.0, 16).rotateX(Math.PI / 2),
-        mats.greyPlastic
-      );
+      // Chunky beveled hexagonal BRIO bolt head with slotted screwdriver groove
+      const hexShape = new THREE.Shape();
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3;
+        const x = Math.cos(a) * 0.29;
+        const y = Math.sin(a) * 0.29;
+        if (i === 0) hexShape.moveTo(x, y);
+        else hexShape.lineTo(x, y);
+      }
+      hexShape.closePath();
+      const headGeo = new THREE.ExtrudeGeometry(hexShape, {
+        depth: 0.22,
+        bevelEnabled: true,
+        bevelThickness: 0.035,
+        bevelSize: 0.028,
+        bevelSegments: 2,
+      });
+      headGeo.translate(0, 0, 0.34);
+      const head = new THREE.Mesh(headGeo, mats.greyPlastic);
       head.castShadow = true;
-      g.add(head, washer, shaft);
+      head.receiveShadow = true;
+
+      // Iconic BRIO screwdriver slot recessed across bolt head face
+      const slot = new THREE.Mesh(
+        new THREE.BoxGeometry(0.42, 0.075, 0.06),
+        mats.blackPlastic
+      );
+      slot.position.z = 0.58;
+
+      const washer = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.34, 0.34, 0.07, 24).rotateX(Math.PI / 2),
+        mats.greyPlastic
+      );
+      washer.position.z = 0.31;
+      washer.castShadow = true;
+
+      const shaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.145, 0.145, 1.48, 18).rotateX(Math.PI / 2),
+        mats.greyPlastic
+      );
+      shaft.position.z = -0.44;
+      shaft.castShadow = true;
+      g.add(head, slot, washer, shaft);
+
+      // Molded screw thread rings along the bolt shaft
+      const threadGeo = new THREE.TorusGeometry(0.155, 0.022, 6, 18);
+      for (let t = 0; t < 6; t++) {
+        const ring = new THREE.Mesh(threadGeo, mats.greyPlastic);
+        ring.position.z = -0.18 - t * 0.16;
+        g.add(ring);
+      }
       return g;
     }
 
     case 'bolt_short': {
       const g = new THREE.Group();
-      const head = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.27, 0.27, 0.22, 6).rotateX(Math.PI / 2),
-        mats.blackPlastic
-      );
-      head.position.z = 0.26;
-      const shaft = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.14, 0.14, 0.55, 16).rotateX(Math.PI / 2),
-        mats.blackPlastic
-      );
+      const hexShape = new THREE.Shape();
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3;
+        const x = Math.cos(a) * 0.27;
+        const y = Math.sin(a) * 0.27;
+        if (i === 0) hexShape.moveTo(x, y);
+        else hexShape.lineTo(x, y);
+      }
+      hexShape.closePath();
+      const headGeo = new THREE.ExtrudeGeometry(hexShape, {
+        depth: 0.2,
+        bevelEnabled: true,
+        bevelThickness: 0.03,
+        bevelSize: 0.025,
+        bevelSegments: 2,
+      });
+      headGeo.translate(0, 0, 0.18);
+      const head = new THREE.Mesh(headGeo, mats.blackPlastic);
       head.castShadow = true;
-      g.add(head, shaft);
+
+      const slot = new THREE.Mesh(
+        new THREE.BoxGeometry(0.36, 0.07, 0.05),
+        mats.greyPlastic
+      );
+      slot.position.z = 0.4;
+
+      const washer = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.31, 0.31, 0.06, 20).rotateX(Math.PI / 2),
+        mats.blackPlastic
+      );
+      washer.position.z = 0.16;
+
+      const shaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.14, 0.14, 0.85, 16).rotateX(Math.PI / 2),
+        mats.blackPlastic
+      );
+      shaft.position.z = -0.26;
+      shaft.castShadow = true;
+      g.add(head, slot, washer, shaft);
       return g;
     }
 
     case 'hex_nut': {
-      const nut = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.3, 0.3, 0.24, 6).rotateX(Math.PI / 2),
-        mats.blackPlastic
-      );
+      const g = new THREE.Group();
+      const hexShape = new THREE.Shape();
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3;
+        const x = Math.cos(a) * 0.31;
+        const y = Math.sin(a) * 0.31;
+        if (i === 0) hexShape.moveTo(x, y);
+        else hexShape.lineTo(x, y);
+      }
+      hexShape.closePath();
+      const hole = new THREE.Path();
+      hole.absarc(0, 0, 0.15, 0, Math.PI * 2, true);
+      hexShape.holes.push(hole);
+
+      const nutGeo = new THREE.ExtrudeGeometry(hexShape, {
+        depth: 0.22,
+        bevelEnabled: true,
+        bevelThickness: 0.035,
+        bevelSize: 0.028,
+        bevelSegments: 2,
+      });
+      nutGeo.translate(0, 0, -0.11);
+      const nut = new THREE.Mesh(nutGeo, mats.blackPlastic);
       nut.castShadow = true;
-      return nut;
+      nut.receiveShadow = true;
+      g.add(nut);
+      return g;
     }
 
     case 'connector_peg': {
-      const peg = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.175, 0.175, 0.58, 16).rotateX(Math.PI / 2),
+      const g = new THREE.Group();
+      // Main hollow black BRIO snap-pin body protruding visibly on both sides of a joint
+      const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.165, 0.165, 0.88, 18).rotateX(Math.PI / 2),
         mats.blackPlastic
       );
-      peg.castShadow = true;
-      return peg;
+      body.castShadow = true;
+      body.receiveShadow = true;
+
+      // Iconic BRIO double snap-lock end flanges (visible on front & back of joined strips)
+      const tipGeo = new THREE.TorusGeometry(0.168, 0.042, 10, 20);
+      const tipF = new THREE.Mesh(tipGeo, mats.blackPlastic);
+      tipF.position.z = 0.42;
+      const tipB = new THREE.Mesh(tipGeo, mats.blackPlastic);
+      tipB.position.z = -0.42;
+
+      // Dark hollow snap-bore centers on both tips so they read like real BRIO split-pegs
+      const boreGeo = new THREE.CylinderGeometry(0.085, 0.085, 0.94, 12).rotateX(Math.PI / 2);
+      const bore = new THREE.Mesh(boreGeo, mats.greyPlastic);
+
+      g.add(body, tipF, tipB, bore);
+      return g;
     }
 
     default: {

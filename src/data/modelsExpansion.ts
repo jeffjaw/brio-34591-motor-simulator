@@ -1,8 +1,8 @@
 import { BrioModelDef } from '../types/brio';
 
 /**
- * Expansion Showcase models with exact CAD face-to-face stacking clearances
- * and zero physical overlaps across all motion phases.
+ * Expansion Showcase models with exact CAD face-to-face stacking clearances,
+ * zero physical overlaps, and full visible 3D bolts, hex nuts, and snap-pegs.
  */
 export const EXPANSION_MODELS: BrioModelDef[] = [
   {
@@ -19,7 +19,6 @@ export const EXPANSION_MODELS: BrioModelDef[] = [
     recommendedSets: ['34586 入門基礎組', '34587 工程建築組'],
     cameraPos: [8.8, 5.8, 9.2],
     cameraTarget: [0.4, 2.4, 0],
-    extraFasteners: { connector_peg: 22, hex_nut: 4, bolt_grey: 2 },
     effects: [{ type: 'road_scroll', origin: [0, 0.02, 0], axis: 'x' }],
     motionGroups: [
       {
@@ -46,22 +45,22 @@ export const EXPANSION_MODELS: BrioModelDef[] = [
       {
         step: 2,
         title: '延伸實木與綠色強化底盤',
-        instruction: '使用兩根五孔長木條與兩根綠色七孔長條打造長軸距雙層防撞底盤。',
+        instruction: '使用兩根五孔長木條與兩根綠色七孔長條搭配黑色卡榫銷打造長軸距雙層防撞底盤。',
       },
       {
         step: 3,
         title: '安裝前軸雙獨立輪組 (擴充零件)',
-        instruction: '裝入第 3 與第 4 顆輪框與橡膠輪胎（使用擴充盒組輪件），以灰色長螺絲貫穿前軸木塊固定。',
+        instruction: '裝入第 3 與第 4 顆輪框與橡膠輪胎（使用擴充盒組輪件），以灰色長螺絲與六角螺母鎖固前軸木塊。',
         tip: '這就是單盒 34591 缺少的第 4 顆輪胎！補齊後穩定度大幅升級。',
       },
       {
         step: 4,
         title: '打造防滾籠與探照車頂燈',
-        instruction: '用四根木條與黃色連桿架起越野車防滾籠，車頂裝上粉紅與綠色透明圓帽作為雙色探照燈！',
+        instruction: '用四根木條立柱與黑色卡榫鎖固車頂橫樑與黃色燈架，裝上粉紅與綠色透明圓帽作為雙色探照燈！',
       },
     ],
     parts: [
-      // Step 1: Rear drive wheels (hubs z ±0.98, tires z ±1.50)
+      // Step 1: Rear drive wheels
       { id: 'jp_motor', partType: 'motor_unit', step: 1, pos: [-1.85, 1.35, 0], explode: [-1.2, 0.5, 0] },
       { id: 'jp_axle', partType: 'drive_axle', step: 1, pos: [0, 0, 0], groupId: 'jeep_rear', explode: [0, 0, 1.2] },
       { id: 'jp_hub1', partType: 'motor_hub', step: 1, pos: [0, 0, 0.98], groupId: 'jeep_rear', explode: [0, 0, 1.6] },
@@ -71,29 +70,47 @@ export const EXPANSION_MODELS: BrioModelDef[] = [
       { id: 'jp_rrim2', partType: 'wheel_rim', step: 1, pos: [0, 0, -1.50], groupId: 'jeep_rear', explode: [0, 0, -2.3] },
       { id: 'jp_rtire2', partType: 'rubber_tire', step: 1, pos: [0, 0, -1.50], groupId: 'jeep_rear', explode: [0, 0, -2.7] },
 
-      // Step 2: Dual-layer chassis cleanly above hubs & motor (g1/2 y=2.54, w1/2 y=3.28, front block y=1.35)
+      // Step 2: Dual-layer chassis + motor fork & frame joining pegs
       { id: 'jp_g1', partType: 'green_strip_7', step: 2, pos: [0.45, 2.54, 1.00], explode: [0, 0.5, 1.4] },
       { id: 'jp_g2', partType: 'green_strip_7', step: 2, pos: [0.45, 2.54, -1.00], explode: [0, 0.5, -1.4] },
       { id: 'jp_w1', partType: 'wood_strip_5', step: 2, pos: [-0.05, 3.28, 1.00], explode: [0, 1.0, 1.3] },
       { id: 'jp_w2', partType: 'wood_strip_5', step: 2, pos: [-0.05, 3.28, -1.00], explode: [0, 1.0, -1.3] },
       { id: 'jp_fblk', partType: 'wood_block_2', step: 2, pos: [2.55, 1.35, 0], rot: [0, Math.PI / 2, 0], explode: [1.5, 0, 0] },
+      { id: 'jp_peg_m1', partType: 'connector_peg', step: 2, pos: [-3.18, 1.85, 0], scale: [1, 1, 1.92], explode: [-1.8, 0.5, 1.4] },
+      { id: 'jp_peg_m2', partType: 'connector_peg', step: 2, pos: [-0.52, 1.85, 0], scale: [1, 1, 1.92], explode: [-0.2, 0.5, 1.4] },
+      { id: 'jp_peg_c1', partType: 'connector_peg', step: 2, pos: [2.55, 2.18, 1.00], rot: [Math.PI / 2, 0, 0], explode: [1.5, 0.6, 1.6] },
+      { id: 'jp_peg_c2', partType: 'connector_peg', step: 2, pos: [2.55, 2.18, -1.00], rot: [Math.PI / 2, 0, 0], explode: [1.5, 0.6, -1.6] },
 
-      // Step 3: 3rd & 4th wheels (wheelbase 4.05 clears rear tires!) + hood wedges above front axle
+      // Step 3: 3rd & 4th wheels + front axle bolts & hex nuts
       { id: 'jp_frim1', partType: 'wheel_rim', step: 3, pos: [0, 0, 1.50], groupId: 'jeep_front', explode: [1.8, 0, 2.3] },
       { id: 'jp_ftire1', partType: 'rubber_tire', step: 3, pos: [0, 0, 1.50], groupId: 'jeep_front', explode: [1.8, 0, 2.7] },
       { id: 'jp_frim2', partType: 'wheel_rim', step: 3, pos: [0, 0, -1.50], groupId: 'jeep_front', explode: [1.8, 0, -2.3] },
       { id: 'jp_ftire2', partType: 'rubber_tire', step: 3, pos: [0, 0, -1.50], groupId: 'jeep_front', explode: [1.8, 0, -2.7] },
+      { id: 'jp_bolt_f1', partType: 'bolt_grey', step: 3, pos: [0, 0, 1.56], groupId: 'jeep_front', explode: [1.8, 0, 3.0] },
+      { id: 'jp_bolt_f2', partType: 'bolt_grey', step: 3, pos: [0, 0, -1.56], rot: [0, Math.PI, 0], groupId: 'jeep_front', explode: [1.8, 0, -3.0] },
+      { id: 'jp_nut_f1', partType: 'hex_nut', step: 3, pos: [2.55, 1.35, 1.08], explode: [1.8, 0, 1.4] },
+      { id: 'jp_nut_f2', partType: 'hex_nut', step: 3, pos: [2.55, 1.35, -1.08], explode: [1.8, 0, -1.4] },
       { id: 'jp_hood1', partType: 'wood_wedge', step: 3, pos: [2.95, 3.38, 0.49], explode: [1.8, 0.9, 0.6] },
       { id: 'jp_hood2', partType: 'wood_wedge', step: 3, pos: [2.95, 3.38, -0.49], explode: [1.8, 0.9, -0.6] },
 
-      // Step 4: Roll cage pillars flush inside beltline (z=±0.54, y=2.54..5.30), roof rails on outside (z=±1.00, y=4.90)
+      // Step 4: Roll cage pillars, roof rails & lightbar + 10 visible joint pegs & bolts!
       { id: 'jp_pillar1', partType: 'wood_strip_3', step: 4, pos: [1.30, 3.92, 0.54], rot: [0, 0, Math.PI / 2], explode: [0.8, 1.8, 1.2] },
       { id: 'jp_pillar2', partType: 'wood_strip_3', step: 4, pos: [1.30, 3.92, -0.54], rot: [0, 0, Math.PI / 2], explode: [0.8, 1.8, -1.2] },
       { id: 'jp_pillar3', partType: 'wood_strip_3', step: 4, pos: [-1.40, 3.92, 0.54], rot: [0, 0, Math.PI / 2], explode: [-0.8, 1.8, 1.2] },
       { id: 'jp_pillar4', partType: 'wood_strip_3', step: 4, pos: [-1.40, 3.92, -0.54], rot: [0, 0, Math.PI / 2], explode: [-0.8, 1.8, -1.2] },
       { id: 'jp_roof1', partType: 'wood_strip_4', step: 4, pos: [-0.05, 4.90, 1.00], explode: [0, 2.6, 1.1] },
       { id: 'jp_roof2', partType: 'wood_strip_4', step: 4, pos: [-0.05, 4.90, -1.00], explode: [0, 2.6, -1.1] },
+      { id: 'jp_peg_p1', partType: 'connector_peg', step: 4, pos: [1.30, 3.28, 0.88], explode: [0.8, 1.5, 1.8] },
+      { id: 'jp_peg_p2', partType: 'connector_peg', step: 4, pos: [1.30, 3.28, -0.88], explode: [0.8, 1.5, -1.8] },
+      { id: 'jp_peg_p3', partType: 'connector_peg', step: 4, pos: [-1.40, 3.28, 0.88], explode: [-0.8, 1.5, 1.8] },
+      { id: 'jp_peg_p4', partType: 'connector_peg', step: 4, pos: [-1.40, 3.28, -0.88], explode: [-0.8, 1.5, -1.8] },
+      { id: 'jp_peg_r1', partType: 'connector_peg', step: 4, pos: [1.30, 4.90, 0.88], explode: [0.8, 2.6, 1.8] },
+      { id: 'jp_peg_r2', partType: 'connector_peg', step: 4, pos: [1.30, 4.90, -0.88], explode: [0.8, 2.6, -1.8] },
+      { id: 'jp_peg_r3', partType: 'connector_peg', step: 4, pos: [-1.40, 4.90, 0.88], explode: [-0.8, 2.6, 1.8] },
+      { id: 'jp_peg_r4', partType: 'connector_peg', step: 4, pos: [-1.40, 4.90, -0.88], explode: [-0.8, 2.6, -1.8] },
       { id: 'jp_bar', partType: 'yellow_strip_5', step: 4, pos: [1.20, 5.74, 0], rot: [0, Math.PI / 2, 0], scale: [0.55, 1, 1], explode: [0.6, 3.0, 0] },
+      { id: 'jp_peg_b1', partType: 'connector_peg', step: 4, pos: [1.20, 5.32, 0.98], rot: [Math.PI / 2, 0, 0], explode: [0.6, 3.2, 1.2] },
+      { id: 'jp_peg_b2', partType: 'connector_peg', step: 4, pos: [1.20, 5.32, -0.98], rot: [Math.PI / 2, 0, 0], explode: [0.6, 3.2, -1.2] },
       { id: 'jp_light1', partType: 'pink_cap', step: 4, pos: [1.62, 5.74, 0.58], rot: [0, Math.PI / 2, 0], explode: [1.2, 3.2, 0.7] },
       { id: 'jp_light2', partType: 'green_cap', step: 4, pos: [1.62, 5.74, -0.58], rot: [0, Math.PI / 2, 0], explode: [1.2, 3.2, -0.7] },
     ],
@@ -113,7 +130,6 @@ export const EXPANSION_MODELS: BrioModelDef[] = [
     recommendedSets: ['34587 工程建築組', '34588 創意大師組'],
     cameraPos: [11.8, 9.6, 12.6],
     cameraTarget: [0.8, 5.8, 0],
-    extraFasteners: { connector_peg: 34, hex_nut: 8, bolt_grey: 6 },
     motionGroups: [
       {
         id: 'crane_jib',
@@ -127,48 +143,64 @@ export const EXPANSION_MODELS: BrioModelDef[] = [
       {
         step: 1,
         title: '雙層底板與重型十字地基',
-        instruction: '疊合兩塊白色 4×4 底板並加裝四塊厚木塊作為抗傾覆重型地基。',
+        instruction: '疊合兩塊白色 4×4 底板並以灰色長螺絲與六角螺母鎖固四塊厚木塊作為抗傾覆重型地基。',
       },
       {
         step: 2,
         title: '搭建四柱高聳桁架塔身',
-        instruction: '使用四根綠色七孔長條與兩根五孔長木條斜撐圍成超高工地塔柱。',
+        instruction: '使用四根綠色七孔長條與兩根五孔長木條斜撐，以黑色卡榫銷鎖出超高工地塔柱。',
       },
       {
         step: 3,
         title: '塔頂安裝垂直迴轉馬達',
-        instruction: '將電動馬達平放於塔頂平台（軸孔朝上），穿入藍色傳動軸與旋轉輪轂。',
+        instruction: '將電動馬達平放於塔頂平台（軸孔朝上）並插入 4 根夾縫卡榫，穿入藍色傳動軸與旋轉輪轂。',
       },
       {
         step: 4,
         title: '架設超長水平吊臂與配重尾座',
-        instruction: '在旋轉平台上向兩端延伸長木條組成超長吊臂，尾端鎖上雙孔厚木塊配重，前端掛上吊鉤滑輪！',
+        instruction: '在旋轉平台上向兩端以螺絲與卡榫延伸長木條吊臂，尾端鎖上雙孔厚木塊配重，前端掛上吊鉤滑輪！',
       },
     ],
     parts: [
-      // Step 1: Double base foundation (base1 top 0.34, base2 0.35..0.69, 4 footing blocks on top 0.70..1.64)
+      // Step 1: Double base foundation + 4 heavy grey bolts & hex nuts
       { id: 'tc_base1', partType: 'base_plate', step: 1, pos: [0, 0.17, 0], explode: [0, -1.5, 0] },
       { id: 'tc_base2', partType: 'base_plate', step: 1, pos: [0, 0.52, 0], scale: [0.82, 1, 0.82], explode: [0, -1.0, 0] },
       { id: 'tc_fb1', partType: 'wood_block_2', step: 1, pos: [-1.52, 1.18, 0], rot: [0, Math.PI / 2, 0], explode: [-1.6, -0.5, 0] },
       { id: 'tc_fb2', partType: 'wood_block_2', step: 1, pos: [1.52, 1.18, 0], rot: [0, Math.PI / 2, 0], explode: [1.6, -0.5, 0] },
       { id: 'tc_fb3', partType: 'wood_block_2', step: 1, pos: [0, 1.18, 1.52], explode: [0, -0.5, 1.6] },
       { id: 'tc_fb4', partType: 'wood_block_2', step: 1, pos: [0, 1.18, -1.52], explode: [0, -0.5, -1.6] },
+      { id: 'tc_bolt1', partType: 'bolt_grey', step: 1, pos: [-1.52, 1.18, 0.72], explode: [-1.6, -0.4, 1.4] },
+      { id: 'tc_bolt2', partType: 'bolt_grey', step: 1, pos: [1.52, 1.18, 0.72], explode: [1.6, -0.4, 1.4] },
+      { id: 'tc_bolt3', partType: 'bolt_grey', step: 1, pos: [0.50, 1.18, 1.72], explode: [0.5, -0.4, 2.2] },
+      { id: 'tc_bolt4', partType: 'bolt_grey', step: 1, pos: [-0.50, 1.18, -1.72], rot: [0, Math.PI, 0], explode: [-0.5, -0.4, -2.2] },
+      { id: 'tc_nut1', partType: 'hex_nut', step: 1, pos: [-1.52, 1.18, -1.08], explode: [-1.6, -0.4, -1.6] },
+      { id: 'tc_nut2', partType: 'hex_nut', step: 1, pos: [1.52, 1.18, -1.08], explode: [1.6, -0.4, -1.6] },
+      { id: 'tc_nut3', partType: 'hex_nut', step: 1, pos: [0.50, 1.18, 0.96], explode: [0.5, -0.4, 0.8] },
+      { id: 'tc_nut4', partType: 'hex_nut', step: 1, pos: [-0.50, 1.18, -0.96], explode: [-0.5, -0.4, -0.8] },
 
-      // Step 2: 4-column tall mast sitting flush on footing blocks (y=1.66..8.30, z=±1.35 clears motor z ±0.88!)
+      // Step 2: 4-column tall mast + cross-brace locking pegs
       { id: 'tc_p1', partType: 'green_strip_7', step: 2, pos: [-1.35, 5.00, 1.35], rot: [0, 0, Math.PI / 2], explode: [-1.4, 0, 1.4] },
       { id: 'tc_p2', partType: 'green_strip_7', step: 2, pos: [1.35, 5.00, 1.35], rot: [0, 0, Math.PI / 2], explode: [1.4, 0, 1.4] },
       { id: 'tc_p3', partType: 'green_strip_7', step: 2, pos: [-1.35, 5.00, -1.35], rot: [0, 0, Math.PI / 2], explode: [-1.4, 0, -1.4] },
       { id: 'tc_p4', partType: 'green_strip_7', step: 2, pos: [1.35, 5.00, -1.35], rot: [0, 0, Math.PI / 2], explode: [1.4, 0, -1.4] },
       { id: 'tc_br1', partType: 'wood_strip_5', step: 2, pos: [0, 4.90, 1.78], rot: [0, 0, 0.85], explode: [0, 0, 2.0] },
       { id: 'tc_br2', partType: 'wood_strip_5', step: 2, pos: [0, 4.90, -1.78], rot: [0, 0, -0.85], explode: [0, 0, -2.0] },
+      { id: 'tc_peg_br1', partType: 'connector_peg', step: 2, pos: [1.35, 6.45, 1.64], explode: [1.4, 0.4, 2.5] },
+      { id: 'tc_peg_br2', partType: 'connector_peg', step: 2, pos: [-1.35, 3.35, 1.64], explode: [-1.4, -0.4, 2.5] },
+      { id: 'tc_peg_br3', partType: 'connector_peg', step: 2, pos: [-1.35, 6.45, -1.64], explode: [-1.4, 0.4, -2.5] },
+      { id: 'tc_peg_br4', partType: 'connector_peg', step: 2, pos: [1.35, 3.35, -1.64], explode: [1.4, -0.4, -2.5] },
 
-      // Step 3: Slewing motor at top (y=7.20 -> 6.43..7.97) + pivot at y=8.20
+      // Step 3: Slewing motor at top + 4 fork pins
       { id: 'tc_motor', partType: 'motor_unit', step: 3, pos: [-0.35, 7.20, 0], rot: [Math.PI / 2, 0, 0], explode: [0, 1.5, 0] },
+      { id: 'tc_peg_m1', partType: 'connector_peg', step: 3, pos: [-1.68, 7.20, 0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 1.92], explode: [-1.4, 1.8, 0.6] },
+      { id: 'tc_peg_m2', partType: 'connector_peg', step: 3, pos: [-1.68, 7.20, -0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 1.92], explode: [-1.4, 1.8, -0.6] },
+      { id: 'tc_peg_m3', partType: 'connector_peg', step: 3, pos: [0.98, 7.20, 0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 1.92], explode: [1.4, 1.8, 0.6] },
+      { id: 'tc_peg_m4', partType: 'connector_peg', step: 3, pos: [0.98, 7.20, -0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 1.92], explode: [1.4, 1.8, -0.6] },
       { id: 'tc_axle', partType: 'drive_axle', step: 3, pos: [0, 0.25, 0], rot: [Math.PI / 2, 0, 0], groupId: 'crane_jib', explode: [0, 2.0, 0] },
       { id: 'tc_hub', partType: 'motor_hub', step: 3, pos: [0, 0.0, 0], rot: [Math.PI / 2, 0, 0], groupId: 'crane_jib', explode: [0, 2.4, 0] },
       { id: 'tc_rim', partType: 'wheel_rim', step: 3, pos: [0, 0.42, 0], rot: [Math.PI / 2, 0, 0], groupId: 'crane_jib', explode: [0, 2.8, 0] },
 
-      // Step 4: Long jib, counterweight & trolley hook stacked cleanly face-to-face!
+      // Step 4: Long jib, counterweight, apex & trolley hook + visible structural bolts, nuts & pegs!
       { id: 'tc_jib1', partType: 'wood_strip_5', step: 4, pos: [1.65, 1.06, 0.46], groupId: 'crane_jib', explode: [1.5, 3.2, 0.8] },
       { id: 'tc_jib2', partType: 'wood_strip_5', step: 4, pos: [1.65, 1.06, -0.46], groupId: 'crane_jib', explode: [1.5, 3.2, -0.8] },
       { id: 'tc_jib3', partType: 'wood_strip_4', step: 4, pos: [5.15, 1.06, 0], groupId: 'crane_jib', explode: [3.2, 3.2, 0] },
@@ -177,6 +209,14 @@ export const EXPANSION_MODELS: BrioModelDef[] = [
       { id: 'tc_apex', partType: 'wood_strip_3', step: 4, pos: [0, 2.86, 0], rot: [0, 0, Math.PI / 2], groupId: 'crane_jib', explode: [0, 4.2, 0] },
       { id: 'tc_cable1', partType: 'yellow_strip_5', step: 4, pos: [2.45, 2.86, 0.36], rot: [0, 0, -0.52], groupId: 'crane_jib', explode: [1.5, 4.4, 0.6] },
       { id: 'tc_cable2', partType: 'yellow_strip_5', step: 4, pos: [-1.85, 2.55, -0.36], rot: [0, 0, 0.62], groupId: 'crane_jib', explode: [-1.5, 4.4, -0.6] },
+      { id: 'tc_bolt_j1', partType: 'bolt_grey', step: 4, pos: [3.65, 1.06, 0.42], groupId: 'crane_jib', explode: [2.6, 3.4, 1.4] },
+      { id: 'tc_nut_j1', partType: 'hex_nut', step: 4, pos: [3.65, 1.06, -0.78], groupId: 'crane_jib', explode: [2.6, 3.4, -1.4] },
+      { id: 'tc_bolt_j2', partType: 'bolt_grey', step: 4, pos: [-0.45, 1.06, 0.42], groupId: 'crane_jib', explode: [-0.5, 3.4, 1.4] },
+      { id: 'tc_nut_j2', partType: 'hex_nut', step: 4, pos: [-0.45, 1.06, -0.78], groupId: 'crane_jib', explode: [-0.5, 3.4, -1.4] },
+      { id: 'tc_peg_a1', partType: 'connector_peg', step: 4, pos: [0, 3.78, 0.14], groupId: 'crane_jib', explode: [0, 4.8, 0.8] },
+      { id: 'tc_peg_a2', partType: 'connector_peg', step: 4, pos: [4.25, 1.55, 0.18], groupId: 'crane_jib', explode: [3.0, 4.0, 0.8] },
+      { id: 'tc_peg_a3', partType: 'connector_peg', step: 4, pos: [-3.35, 0.72, 0], rot: [Math.PI / 2, 0, 0], groupId: 'crane_jib', explode: [-3.2, 3.8, 0] },
+      { id: 'tc_peg_hk', partType: 'connector_peg', step: 4, pos: [6.40, 0.62, 0], rot: [Math.PI / 2, 0, 0], groupId: 'crane_jib', explode: [3.8, 2.8, 0] },
       { id: 'tc_hook_arm', partType: 'black_link_3', step: 4, pos: [6.40, -0.64, 0], rot: [0, 0, Math.PI / 2], groupId: 'crane_jib', explode: [3.6, 2.0, 0] },
       { id: 'tc_hook_cap', partType: 'pink_cap', step: 4, pos: [6.40, -2.18, 0], rot: [Math.PI / 2, 0, 0], groupId: 'crane_jib', explode: [3.6, 1.2, 0] },
       { id: 'tc_beacon', partType: 'green_cap', step: 4, pos: [0, 4.48, 0], rot: [-Math.PI / 2, 0, 0], groupId: 'crane_jib', explode: [0, 5.2, 0] },

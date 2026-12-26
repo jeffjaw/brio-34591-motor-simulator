@@ -227,7 +227,6 @@ export const SAMPLE_EXPANSION_PACK: ExpansionPackJSON = {
       playIdea: '可以把小公仔或樂高人偶放在白底板或旋轉木條上一起兜風，正反轉還能切換旋轉方向。',
       cameraPos: [7.8, 6.2, 8.2],
       cameraTarget: [0, 2.3, 0],
-      extraFasteners: { connector_peg: 16, hex_nut: 2 },
       motionGroups: [
         {
           id: 'carousel_spin',
@@ -241,7 +240,7 @@ export const SAMPLE_EXPANSION_PACK: ExpansionPackJSON = {
         {
           step: 1,
           title: '建立底板與馬達底座',
-          instruction: '將白色 4×4 底板平放桌面，馬達主機軸孔朝上固定於底板中央，左右以雙孔厚木塊穩固夾緊。',
+          instruction: '將白色 4×4 底板平放桌面，馬達主機軸孔朝上固定於底板中央，左右以雙孔厚木塊搭配螺絲、螺母與卡榫穩固夾緊。',
           tip: '確認馬達按鈕朝向外側方便按壓開關！',
         },
         {
@@ -251,13 +250,13 @@ export const SAMPLE_EXPANSION_PACK: ExpansionPackJSON = {
         },
         {
           step: 3,
-          title: '組裝十字旋轉頂棚',
-          instruction: '將兩根綠色七孔長條與白色六孔輪框十字交錯固定於主軸頂端，再用黃色五孔連桿加強頂部造型。',
+          title: '組裝十字旋轉頂棚與鎖銷',
+          instruction: '將兩根綠色七孔長條與白色六孔輪框以 4 根黑色卡榫十字交錯鎖固，再用黃色五孔連桿加強頂部造型。',
         },
         {
           step: 4,
           title: '垂吊四色木馬彩帽',
-          instruction: '在四個延伸端點裝上黑色三孔連桿垂臂，尾端鎖上粉紅與綠色透明圓帽與彩色墊圈即完成！',
+          instruction: '在四個延伸端點壓入卡榫裝上黑色三孔連桿垂臂，尾端鎖上粉紅與綠色透明圓帽即完成！',
         },
       ],
       parts: [
@@ -265,6 +264,12 @@ export const SAMPLE_EXPANSION_PACK: ExpansionPackJSON = {
         { id: 'c_motor', partType: 'motor_unit', step: 1, pos: [-0.35, 1.15, 0], rot: [Math.PI / 2, 0, 0], explode: [0, -0.5, 0] },
         { id: 'c_blk1', partType: 'wood_block_2', step: 1, pos: [-0.35, 0.83, 1.55], explode: [0, 0, 1.5] },
         { id: 'c_blk2', partType: 'wood_block_2', step: 1, pos: [-0.35, 0.83, -1.55], explode: [0, 0, -1.5] },
+        { id: 'c_bolt1', partType: 'bolt_grey', step: 1, pos: [-0.85, 0.83, 1.85], explode: [-0.6, 0, 2.2] },
+        { id: 'c_bolt2', partType: 'bolt_grey', step: 1, pos: [0.15, 0.83, -1.85], rot: [0, Math.PI, 0], explode: [0.6, 0, -2.2] },
+        { id: 'c_nut1', partType: 'hex_nut', step: 1, pos: [-0.85, 0.83, 0.96], explode: [-0.6, 0, 1.0] },
+        { id: 'c_nut2', partType: 'hex_nut', step: 1, pos: [0.15, 0.83, -0.96], explode: [0.6, 0, -1.0] },
+        { id: 'c_peg_m1', partType: 'connector_peg', step: 1, pos: [-1.68, 1.15, 0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 1.92], explode: [-1.4, 0.5, 0.6] },
+        { id: 'c_peg_m2', partType: 'connector_peg', step: 1, pos: [0.98, 1.15, -0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 1.92], explode: [1.4, 0.5, -0.6] },
         { id: 'c_axle', partType: 'drive_axle', step: 2, pos: [0, 0.35, 0], rot: [Math.PI / 2, 0, 0], groupId: 'carousel_spin', explode: [0, 1.5, 0] },
         { id: 'c_sleeve', partType: 'white_sleeve', step: 2, pos: [0, 0.0, 0], rot: [Math.PI / 2, 0, 0], groupId: 'carousel_spin', explode: [0, 1.2, 0] },
         { id: 'c_hub', partType: 'motor_hub', step: 2, pos: [0, 0.74, 0], rot: [Math.PI / 2, 0, 0], groupId: 'carousel_spin', explode: [0, 1.8, 0] },
@@ -273,7 +278,15 @@ export const SAMPLE_EXPANSION_PACK: ExpansionPackJSON = {
         { id: 'c_g2', partType: 'green_strip_7', step: 3, pos: [0, 1.90, 0], rot: [Math.PI / 2, 0, Math.PI / 2], groupId: 'carousel_spin', explode: [0, 3.2, 0] },
         { id: 'c_y1', partType: 'yellow_strip_5', step: 3, pos: [0, 2.20, 0], rot: [Math.PI / 2, 0, Math.PI / 4], groupId: 'carousel_spin', explode: [0, 3.6, 0] },
         { id: 'c_top_cap', partType: 'ring_yellow', step: 3, pos: [0, 2.46, 0], rot: [Math.PI / 2, 0, 0], groupId: 'carousel_spin', explode: [0, 4.0, 0] },
-        // 4 hanging horses suspended cleanly beneath c_g1 (bottom 1.40) and c_g2 (bottom 1.74)
+        { id: 'c_peg_c1', partType: 'connector_peg', step: 3, pos: [0.56, 1.38, 0], rot: [Math.PI / 2, 0, 0], groupId: 'carousel_spin', explode: [0.6, 3.0, 0] },
+        { id: 'c_peg_c2', partType: 'connector_peg', step: 3, pos: [-0.56, 1.38, 0], rot: [Math.PI / 2, 0, 0], groupId: 'carousel_spin', explode: [-0.6, 3.0, 0] },
+        { id: 'c_peg_c3', partType: 'connector_peg', step: 3, pos: [0, 1.72, 0.56], rot: [Math.PI / 2, 0, 0], groupId: 'carousel_spin', explode: [0, 3.4, 0.6] },
+        { id: 'c_peg_c4', partType: 'connector_peg', step: 3, pos: [0, 1.72, -0.56], rot: [Math.PI / 2, 0, 0], groupId: 'carousel_spin', explode: [0, 3.4, -0.6] },
+        // 4 hanging horses + hinge pegs
+        { id: 'c_peg_a1', partType: 'connector_peg', step: 4, pos: [2.85, 1.46, 0], rot: [Math.PI / 2, 0, 0], groupId: 'carousel_spin', explode: [1.8, 0.8, 0] },
+        { id: 'c_peg_a2', partType: 'connector_peg', step: 4, pos: [-2.85, 1.46, 0], rot: [Math.PI / 2, 0, 0], groupId: 'carousel_spin', explode: [-1.8, 0.8, 0] },
+        { id: 'c_peg_a3', partType: 'connector_peg', step: 4, pos: [0, 1.80, 2.85], rot: [Math.PI / 2, 0, 0], groupId: 'carousel_spin', explode: [0, 0.8, 1.8] },
+        { id: 'c_peg_a4', partType: 'connector_peg', step: 4, pos: [0, 1.80, -2.85], rot: [Math.PI / 2, 0, 0], groupId: 'carousel_spin', explode: [0, 0.8, -1.8] },
         { id: 'c_arm1', partType: 'black_link_3', step: 4, pos: [2.85, 0.48, 0], rot: [0, 0, Math.PI / 2], scale: [0.68, 1, 1], groupId: 'carousel_spin', explode: [1.5, 0, 0] },
         { id: 'c_arm2', partType: 'black_link_3', step: 4, pos: [-2.85, 0.48, 0], rot: [0, 0, Math.PI / 2], scale: [0.68, 1, 1], groupId: 'carousel_spin', explode: [-1.5, 0, 0] },
         { id: 'c_arm3', partType: 'black_link_3', step: 4, pos: [0, 0.80, 2.85], rot: [0, Math.PI / 2, Math.PI / 2], scale: [0.68, 1, 1], groupId: 'carousel_spin', explode: [0, 0, 1.5] },
