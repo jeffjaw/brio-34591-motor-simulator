@@ -1,0 +1,317 @@
+import { BrioModelDef } from '../types/brio';
+
+export const OFFICIAL_MODELS: BrioModelDef[] = [
+  {
+    id: 'official-trike',
+    name: '三輪動力機車',
+    nameEn: 'Motorized Trike',
+    subtitle: '原廠手冊預設 · 36 件',
+    category: 'official',
+    difficulty: 1,
+    motionTag: '雙輪驅動前進',
+    description:
+      '手冊附贈的經典入門款！馬達直驅雙後輪，搭配前傾四孔木條前叉與單輪前導，按下正轉就能在客廳地板直線衝刺。',
+    playIdea: '試著在地板用紙膠帶貼出賽道，切換正轉與反轉練習倒車入庫！',
+    cameraPos: [6.8, 4.4, 7.2],
+    cameraTarget: [0.4, 1.5, 0],
+    extraFasteners: { connector_peg: 7, hex_nut: 1, ring_white: 2, ring_black: 2 },
+    effects: [{ type: 'road_scroll', origin: [0, 0.02, 0], axis: 'x' }],
+    motionGroups: [
+      {
+        id: 'rear_drive',
+        pivot: [0, 1.35, 0],
+        type: 'wheelRoll',
+        axis: 'z',
+        speed: -4.2,
+      },
+      {
+        id: 'front_wheel',
+        pivot: [3.2, 1.35, 0],
+        type: 'wheelRoll',
+        axis: 'z',
+        speed: -4.2,
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: '安裝動力後軸與雙後輪',
+        instruction: '將藍色傳動軸穿過藍色馬達中央，兩側套上藍色傳動輪轂，再裝上兩組白色輪框與黑色橡膠輪胎。',
+        tip: '馬達按鈕朝上，前進箭頭指向車頭方向。',
+      },
+      {
+        step: 2,
+        title: '組裝車身黃色側樑',
+        instruction: '在馬達兩側鎖上兩條黃色五孔薄連桿，作為連接車尾馬達與車頭龍頭的主支架。',
+      },
+      {
+        step: 3,
+        title: '搭建龍頭木塊與把手',
+        instruction: '於車架前上方鎖上單孔立方木塊，兩側裝上綠色 L 型轉角當作機車手把，並以黃色/粉紅墊圈修飾。',
+      },
+      {
+        step: 4,
+        title: '裝上斜向木條前叉',
+        instruction: '以兩根四孔中木條由龍頭斜向下延伸至前輪軸位置，用黑色卡榫固定角度。',
+      },
+      {
+        step: 5,
+        title: '鎖上前輪與螺絲軸心',
+        instruction: '在前叉末端放入第三組白色輪框與橡膠輪胎，以灰色長螺絲與黑色六角螺母固定（別鎖太緊讓前輪能順暢滾動）。',
+      },
+    ],
+    parts: [
+      // Step 1: Motor + Rear drive wheels
+      { id: 't_motor', partType: 'motor_unit', step: 1, pos: [-0.35, 1.35, 0], explode: [0, 0.8, 0] },
+      { id: 't_axle', partType: 'drive_axle', step: 1, pos: [0, 0, 0], groupId: 'rear_drive', explode: [0, 0, 1.2] },
+      { id: 't_hub_l', partType: 'motor_hub', step: 1, pos: [0, 0, 1.1], groupId: 'rear_drive', explode: [0, 0, 1.6] },
+      { id: 't_hub_r', partType: 'motor_hub', step: 1, pos: [0, 0, -1.1], rot: [0, Math.PI, 0], groupId: 'rear_drive', explode: [0, 0, -1.6] },
+      { id: 't_rim_l', partType: 'wheel_rim', step: 1, pos: [0, 0, 1.48], groupId: 'rear_drive', explode: [0, 0, 2.3] },
+      { id: 't_tire_l', partType: 'rubber_tire', step: 1, pos: [0, 0, 1.48], groupId: 'rear_drive', explode: [0, 0, 2.7] },
+      { id: 't_rim_r', partType: 'wheel_rim', step: 1, pos: [0, 0, -1.48], groupId: 'rear_drive', explode: [0, 0, -2.3] },
+      { id: 't_tire_r', partType: 'rubber_tire', step: 1, pos: [0, 0, -1.48], groupId: 'rear_drive', explode: [0, 0, -2.7] },
+
+      // Step 2: Yellow side beams
+      { id: 't_y_l', partType: 'yellow_strip_5', step: 2, pos: [0.65, 2.0, 0.92], rot: [0, 0, 0.45], explode: [0, 1.1, 1.2] },
+      { id: 't_y_r', partType: 'yellow_strip_5', step: 2, pos: [0.65, 2.0, -0.92], rot: [0, 0, 0.45], explode: [0, 1.1, -1.2] },
+      { id: 't_r_b1', partType: 'ring_blue', step: 2, pos: [-0.95, 1.4, 0.95], explode: [-0.5, 0.5, 1.2] },
+      { id: 't_r_b2', partType: 'ring_blue', step: 2, pos: [-0.95, 1.4, -0.95], explode: [-0.5, 0.5, -1.2] },
+
+      // Step 3: Steering head & handlebars
+      { id: 't_head', partType: 'wood_block_1', step: 3, pos: [1.55, 2.95, 0], rot: [0, 0, -0.25], explode: [0.5, 1.8, 0] },
+      { id: 't_bar_l', partType: 'green_l_bracket', step: 3, pos: [1.45, 3.05, 0.8], rot: [Math.PI / 2, 0.2, 0], explode: [0.4, 2.0, 1.5] },
+      { id: 't_bar_r', partType: 'green_l_bracket', step: 3, pos: [1.45, 3.05, -0.8], rot: [-Math.PI / 2, -0.2, 0], explode: [0.4, 2.0, -1.5] },
+      { id: 't_r_y1', partType: 'ring_yellow', step: 3, pos: [1.55, 3.55, 0], rot: [Math.PI / 2, 0, 0], explode: [0.4, 2.4, 0] },
+      { id: 't_r_p1', partType: 'ring_pink', step: 3, pos: [1.55, 2.95, 0.65], explode: [0.4, 1.8, 1.1] },
+      { id: 't_r_p2', partType: 'ring_pink', step: 3, pos: [1.55, 2.95, -0.65], explode: [0.4, 1.8, -1.1] },
+
+      // Step 4: Wooden front forks
+      { id: 't_fork_l', partType: 'wood_strip_4', step: 4, pos: [2.42, 2.12, 0.55], rot: [0, 0, -0.78], explode: [1.5, 0.8, 1.0] },
+      { id: 't_fork_r', partType: 'wood_strip_4', step: 4, pos: [2.42, 2.12, -0.55], rot: [0, 0, -0.78], explode: [1.5, 0.8, -1.0] },
+
+      // Step 5: Front wheel
+      { id: 't_f_rim', partType: 'wheel_rim', step: 5, pos: [0, 0, 0], groupId: 'front_wheel', explode: [2.2, 0, 0] },
+      { id: 't_f_tire', partType: 'rubber_tire', step: 5, pos: [0, 0, 0], groupId: 'front_wheel', explode: [2.5, 0, 0] },
+      { id: 't_f_bolt', partType: 'bolt_grey', step: 5, pos: [3.2, 1.35, 0.35], explode: [2.0, 0, 1.2] },
+    ],
+  },
+
+  {
+    id: 'official-helicopter',
+    name: '雙旋翼直升機',
+    nameEn: 'Twin-Rotor Helicopter',
+    subtitle: '原廠手冊預設 · 64 件',
+    category: 'official',
+    difficulty: 2,
+    motionTag: '頂部主旋翼旋轉',
+    description:
+      '盒裝中最氣派的 64 件飛行器範例！以長木條組成雪橇起落架，馬達直立隱藏在機身中段，頂部帶動雙層十字大旋翼高速轉動。',
+    playIdea: '加上粉紅與綠色墊圈墊高旋翼軸距，旋轉起來更流暢不刮碰機尾！',
+    cameraPos: [8.2, 6.0, 8.6],
+    cameraTarget: [0.3, 2.3, 0],
+    extraFasteners: { connector_peg: 28, ring_pink: 2, ring_yellow: 2 },
+    motionGroups: [
+      {
+        id: 'main_rotor',
+        pivot: [0, 3.65, 0],
+        type: 'spin',
+        axis: 'y',
+        speed: 5.5,
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: '組裝雙邊實木起落架',
+        instruction: '用兩根五孔長木條當作左右雪橇滑軌，透過兩根白色圓柱套管與斜角木塊橫向連結成穩固底盤。',
+      },
+      {
+        step: 2,
+        title: '安裝機頭與橫向支撐',
+        instruction: '在起落架前端裝上兩塊斜角木塊與單孔立方木塊塑造駕駛艙機鼻，鎖上粉紅透明圓帽點綴。',
+      },
+      {
+        step: 3,
+        title: '固定直立電動馬達',
+        instruction: '將電動馬達主機平放且軸孔朝上固定於起落架上方，讓頂部傳動軸能垂直向上伸出。',
+        tip: '確認白色開關按鈕露在側邊，方便起飛操作！',
+      },
+      {
+        step: 4,
+        title: '延伸黃色尾桁與尾翼',
+        instruction: '從馬達後方接出兩根黃色五孔薄連桿向後延伸，尾端裝上三孔短木條垂直尾翼與綠色 L 型轉角。',
+      },
+      {
+        step: 5,
+        title: '架設傳動軸與藍色輪轂',
+        instruction: '將藍色動力傳動軸插入馬達中心朝上伸出，套上藍色傳動輪轂與白色六孔輪框當作旋翼盤座。',
+      },
+      {
+        step: 6,
+        title: '組裝十字雙層主旋翼',
+        instruction: '將兩條綠色七孔長條與四根黑色三孔連桿十字交叉鎖上旋翼盤，頂端再扣上藍色輪轂即完工起飛！',
+      },
+    ],
+    parts: [
+      // Step 1: Landing skids
+      { id: 'h_skid_l', partType: 'wood_strip_5', step: 1, pos: [0.2, 0.36, 1.35], explode: [0, -0.8, 1.5] },
+      { id: 'h_skid_r', partType: 'wood_strip_5', step: 1, pos: [0.2, 0.36, -1.35], explode: [0, -0.8, -1.5] },
+      { id: 'h_slv_1', partType: 'white_sleeve', step: 1, pos: [1.2, 0.75, 0], scale: [1, 1, 2.3], explode: [0, -0.4, 0] },
+      { id: 'h_slv_2', partType: 'white_sleeve', step: 1, pos: [-1.0, 0.75, 0], scale: [1, 1, 2.3], explode: [0, -0.4, 0] },
+      { id: 'h_strut_l', partType: 'wood_strip_4', step: 1, pos: [0.1, 1.15, 1.1], rot: [0, 0, 0.1], explode: [0, 0, 1.4] },
+      { id: 'h_strut_r', partType: 'wood_strip_4', step: 1, pos: [0.1, 1.15, -1.1], rot: [0, 0, 0.1], explode: [0, 0, -1.4] },
+
+      // Step 2: Nose cabin
+      { id: 'h_nose_1', partType: 'wood_wedge', step: 2, pos: [2.25, 1.15, 0.48], explode: [1.5, 0, 0.6] },
+      { id: 'h_nose_2', partType: 'wood_wedge', step: 2, pos: [2.25, 1.15, -0.48], explode: [1.5, 0, -0.6] },
+      { id: 'h_cockpit', partType: 'wood_block_1', step: 2, pos: [1.8, 1.95, 0], explode: [1.4, 1.0, 0] },
+      { id: 'h_nose_cap', partType: 'pink_cap', step: 2, pos: [2.45, 1.95, 0], rot: [0, Math.PI / 2, 0], explode: [2.2, 0.8, 0] },
+
+      // Step 3: Horizontal motor (axle pointing Y!)
+      { id: 'h_motor', partType: 'motor_unit', step: 3, pos: [-0.35, 1.95, 0], rot: [Math.PI / 2, 0, 0], explode: [0, 1.2, 0] },
+
+      // Step 4: Tail boom & tail fin
+      { id: 'h_tail_l', partType: 'yellow_strip_5', step: 4, pos: [-2.6, 2.25, 0.55], rot: [0, 0, -0.18], explode: [-1.8, 0.6, 0.8] },
+      { id: 'h_tail_r', partType: 'yellow_strip_5', step: 4, pos: [-2.6, 2.25, -0.55], rot: [0, 0, -0.18], explode: [-1.8, 0.6, -0.8] },
+      { id: 'h_tail_blk', partType: 'wood_block_1', step: 4, pos: [-4.5, 2.65, 0], explode: [-2.6, 0.8, 0] },
+      { id: 'h_tail_fin', partType: 'wood_strip_3', step: 4, pos: [-4.8, 3.25, 0], rot: [0, 0, 1.2], explode: [-3.0, 1.6, 0] },
+      { id: 'h_tail_lbr', partType: 'green_l_bracket', step: 4, pos: [-4.5, 2.95, 0.52], rot: [0, 0, 0], explode: [-2.8, 1.2, 1.0] },
+      { id: 'h_tail_cap', partType: 'green_cap', step: 4, pos: [-4.5, 2.65, -0.6], rot: [0, Math.PI, 0], explode: [-2.8, 0.8, -1.0] },
+
+      // Step 5: Vertical drive shaft + hub
+      { id: 'h_axle', partType: 'drive_axle', step: 5, pos: [0, -0.6, 0], rot: [Math.PI / 2, 0, 0], groupId: 'main_rotor', explode: [0, 1.6, 0] },
+      { id: 'h_hub1', partType: 'motor_hub', step: 5, pos: [0, -0.35, 0], rot: [Math.PI / 2, 0, 0], groupId: 'main_rotor', explode: [0, 1.9, 0] },
+      { id: 'h_rim1', partType: 'wheel_rim', step: 5, pos: [0, 0.0, 0], rot: [Math.PI / 2, 0, 0], groupId: 'main_rotor', explode: [0, 2.3, 0] },
+
+      // Step 6: Cross rotor blades
+      { id: 'h_blade_1', partType: 'green_strip_7', step: 6, pos: [0, 0.3, 0], rot: [Math.PI / 2, 0, 0], groupId: 'main_rotor', explode: [0, 2.9, 0] },
+      { id: 'h_blade_2', partType: 'green_strip_7', step: 6, pos: [0, 0.56, 0], rot: [Math.PI / 2, 0, Math.PI / 2], groupId: 'main_rotor', explode: [0, 3.4, 0] },
+      { id: 'h_lnk_1', partType: 'black_link_3', step: 6, pos: [2.1, 0.3, 0], rot: [Math.PI / 2, 0, 0], groupId: 'main_rotor', explode: [1.5, 3.0, 0] },
+      { id: 'h_lnk_2', partType: 'black_link_3', step: 6, pos: [-2.1, 0.3, 0], rot: [Math.PI / 2, 0, 0], groupId: 'main_rotor', explode: [-1.5, 3.0, 0] },
+      { id: 'h_lnk_3', partType: 'black_link_3', step: 6, pos: [0, 0.56, 2.1], rot: [Math.PI / 2, 0, Math.PI / 2], groupId: 'main_rotor', explode: [0, 3.4, 1.5] },
+      { id: 'h_lnk_4', partType: 'black_link_3', step: 6, pos: [0, 0.56, -2.1], rot: [Math.PI / 2, 0, Math.PI / 2], groupId: 'main_rotor', explode: [0, 3.4, -1.5] },
+      { id: 'h_hub_top', partType: 'motor_hub', step: 6, pos: [0, 0.86, 0], rot: [Math.PI / 2, 0, 0], groupId: 'main_rotor', explode: [0, 4.0, 0] },
+    ],
+  },
+
+  {
+    id: 'official-flapper',
+    name: '曲柄拍翅連桿機',
+    nameEn: 'Flapping Crank Linkage',
+    subtitle: '原廠手冊預設 · 40 件',
+    category: 'official',
+    difficulty: 2,
+    motionTag: '曲柄連桿擺動',
+    description:
+      '手冊封底最迷人的機械原理教學組！把馬達的「圓周旋轉」透過白色輪框曲柄與黃色連桿，轉換成兩支木頭翅膀上下拍動的「往復擺動」。',
+    playIdea: '適合跟孩子一起觀察四連桿機構，在翅膀上貼上自畫紙蝴蝶翅膀立刻變身電動大蝴蝶！',
+    cameraPos: [0.5, 5.2, 9.2],
+    cameraTarget: [0, 3.0, 0],
+    extraFasteners: { connector_peg: 12, hex_nut: 4, bolt_short: 2, ring_pink: 2 },
+    motionGroups: [
+      {
+        id: 'crank_wheel',
+        pivot: [0, 3.9, 0.85],
+        type: 'spin',
+        axis: 'z',
+        speed: 3.4,
+      },
+      {
+        id: 'left_wing',
+        pivot: [-2.2, 2.6, 0.9],
+        type: 'oscillate',
+        axis: 'z',
+        speed: 3.4,
+        amplitude: 0.42,
+        phaseOffset: 0,
+      },
+      {
+        id: 'right_wing',
+        pivot: [2.2, 2.6, 0.9],
+        type: 'oscillate',
+        axis: 'z',
+        speed: 3.4,
+        amplitude: -0.42,
+        phaseOffset: 0,
+      },
+      {
+        id: 'left_rod',
+        pivot: [-0.95, 3.6, 1.15],
+        type: 'translateOsc',
+        axis: 'y',
+        speed: 3.4,
+        amplitude: 0.42,
+        phaseOffset: 0,
+      },
+      {
+        id: 'right_rod',
+        pivot: [0.95, 3.6, 1.15],
+        type: 'translateOsc',
+        axis: 'y',
+        speed: 3.4,
+        amplitude: 0.42,
+        phaseOffset: 0,
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: '鎖緊白色底板與木塊基座',
+        instruction: '把雙孔厚木塊平鎖在白色 4×4 底板中央，用灰色長螺絲與螺母固定，形成穩固不搖晃的立柱基座。',
+      },
+      {
+        step: 2,
+        title: '豎立兩根綠色七孔立柱',
+        instruction: '在厚木塊左右兩側垂直鎖上兩根綠色七孔長條，向上延伸作為整個拍翅機構的門型支架。',
+      },
+      {
+        step: 3,
+        title: '架設頂部馬達與曲柄轉盤',
+        instruction: '把馬達主機固定在兩根綠條上段，穿入藍色傳動軸、藍色輪轂與白色六孔輪框作為旋轉曲柄盤。',
+      },
+      {
+        step: 4,
+        title: '裝上左右擺動木條翅膀',
+        instruction: '在綠色立柱中段兩側鎖上五孔長木條與三孔短木條組成對稱雙翼，樞軸處保留微鬆隙以便自由上下擺動。',
+      },
+      {
+        step: 5,
+        title: '連接黃色連桿與彩帽配重',
+        instruction: '用兩條黃色五孔薄連桿銜接曲柄輪框邊緣孔洞與雙翼中段，尾端扣上粉紅與綠色透明圓帽，啟動馬達即可看到拍翅！',
+        tip: '連桿孔位千萬不要鎖死，要能順暢旋轉喔！',
+      },
+    ],
+    parts: [
+      // Step 1: Base plate + 2-hole block
+      { id: 'f_base', partType: 'base_plate', step: 1, pos: [0, 0.17, 0], explode: [0, -1.2, 0] },
+      { id: 'f_blk', partType: 'wood_block_2', step: 1, pos: [0, 0.82, 0], explode: [0, -0.5, 0] },
+      { id: 'f_bolt1', partType: 'bolt_grey', step: 1, pos: [-0.5, 0.82, 0.4], explode: [-0.5, -0.5, 1.2] },
+      { id: 'f_bolt2', partType: 'bolt_grey', step: 1, pos: [0.5, 0.82, 0.4], explode: [0.5, -0.5, 1.2] },
+
+      // Step 2: Twin green vertical pillars
+      { id: 'f_p_l', partType: 'green_strip_7', step: 2, pos: [-2.0, 3.2, 0], rot: [0, 0, Math.PI / 2], explode: [-1.5, 0, 0] },
+      { id: 'f_p_r', partType: 'green_strip_7', step: 2, pos: [2.0, 3.2, 0], rot: [0, 0, Math.PI / 2], explode: [1.5, 0, 0] },
+
+      // Step 3: Motor + Crank wheel
+      { id: 'f_motor', partType: 'motor_unit', step: 3, pos: [-0.35, 3.9, 0], explode: [0, 1.5, -1.0] },
+      { id: 'f_axle', partType: 'drive_axle', step: 3, pos: [0, 0, -0.35], groupId: 'crank_wheel', explode: [0, 0, 1.2] },
+      { id: 'f_hub', partType: 'motor_hub', step: 3, pos: [0, 0, 0.15], groupId: 'crank_wheel', explode: [0, 0, 1.7] },
+      { id: 'f_wheel', partType: 'wheel_rim', step: 3, pos: [0, 0, 0.55], groupId: 'crank_wheel', explode: [0, 0, 2.2] },
+      { id: 'f_crank_pin', partType: 'yellow_t_pin', step: 3, pos: [0, 0.56, 0.72], groupId: 'crank_wheel', explode: [0, 0.5, 2.6] },
+
+      // Step 4: Left & right flapping wooden wings
+      { id: 'f_wing_l', partType: 'wood_strip_5', step: 4, pos: [-1.2, 0, 0], rot: [0, 0, 0.15], groupId: 'left_wing', explode: [-2.0, 0, 1.0] },
+      { id: 'f_wing_l2', partType: 'wood_strip_3', step: 4, pos: [-1.0, 0.55, 0.28], rot: [0, 0, 0.25], groupId: 'left_wing', explode: [-2.2, 0.6, 1.4] },
+      { id: 'f_wing_r', partType: 'wood_strip_5', step: 4, pos: [1.2, 0, 0], rot: [0, 0, -0.15], groupId: 'right_wing', explode: [2.0, 0, 1.0] },
+      { id: 'f_wing_r2', partType: 'wood_strip_3', step: 4, pos: [1.0, 0.55, 0.28], rot: [0, 0, -0.25], groupId: 'right_wing', explode: [2.2, 0.6, 1.4] },
+
+      // Step 5: Yellow linkage rods + glowing translucent caps
+      { id: 'f_rod_l', partType: 'yellow_strip_5', step: 5, pos: [0, 0, 0.3], rot: [0, 0, 0.35], groupId: 'left_rod', explode: [-1.0, 1.2, 1.8] },
+      { id: 'f_rod_r', partType: 'yellow_strip_5', step: 5, pos: [0, 0, 0.3], rot: [0, 0, -0.35], groupId: 'right_rod', explode: [1.0, 1.2, 1.8] },
+      { id: 'f_cap_l1', partType: 'pink_cap', step: 5, pos: [-3.0, 0.26, 0.28], groupId: 'left_wing', explode: [-2.6, 0.4, 1.8] },
+      { id: 'f_cap_l2', partType: 'green_cap', step: 5, pos: [0.3, 0.1, 0.34], groupId: 'left_wing', explode: [-0.8, 0.4, 1.8] },
+      { id: 'f_cap_r1', partType: 'pink_cap', step: 5, pos: [3.0, 0.26, 0.28], groupId: 'right_wing', explode: [2.6, 0.4, 1.8] },
+      { id: 'f_cap_r2', partType: 'green_cap', step: 5, pos: [-0.3, 0.1, 0.34], groupId: 'right_wing', explode: [0.8, 0.4, 1.8] },
+    ],
+  },
+];
