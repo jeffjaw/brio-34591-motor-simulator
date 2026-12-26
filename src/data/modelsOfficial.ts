@@ -19,14 +19,14 @@ export const OFFICIAL_MODELS: BrioModelDef[] = [
     motionGroups: [
       {
         id: 'rear_drive',
-        pivot: [0, 1.35, 0],
+        pivot: [0, 1.37, 0],
         type: 'wheelRoll',
         axis: 'z',
         speed: -4.2,
       },
       {
         id: 'front_wheel',
-        pivot: [3.45, 1.35, 0],
+        pivot: [3.45, 1.37, 0],
         type: 'wheelRoll',
         axis: 'z',
         speed: -4.2,
@@ -61,8 +61,8 @@ export const OFFICIAL_MODELS: BrioModelDef[] = [
       },
     ],
     parts: [
-      // Step 1: Motor + Rear drive wheels
-      { id: 't_motor', partType: 'motor_unit', step: 1, pos: [-0.35, 1.35, 0], explode: [0, 0.8, 0] },
+      // Step 1: Motor + Rear drive wheels (exact y = 0.00 ground contact)
+      { id: 't_motor', partType: 'motor_unit', step: 1, pos: [-0.35, 1.37, 0], explode: [0, 0.8, 0] },
       { id: 't_axle', partType: 'drive_axle', step: 1, pos: [0, 0, 0], groupId: 'rear_drive', explode: [0, 0, 1.2] },
       { id: 't_hub_l', partType: 'motor_hub', step: 1, pos: [0, 0, 0.98], groupId: 'rear_drive', explode: [0, 0, 1.6] },
       { id: 't_hub_r', partType: 'motor_hub', step: 1, pos: [0, 0, -0.98], rot: [0, Math.PI, 0], groupId: 'rear_drive', explode: [0, 0, -1.6] },
@@ -74,11 +74,10 @@ export const OFFICIAL_MODELS: BrioModelDef[] = [
       // Step 2: Yellow side beams + visible black snap-pegs into motor fork holes
       { id: 't_y_l', partType: 'yellow_strip_5', step: 2, pos: [0.15, 2.66, 1.06], rot: [0, 0, 0.36], explode: [0, 1.1, 1.2] },
       { id: 't_y_r', partType: 'yellow_strip_5', step: 2, pos: [0.15, 2.66, -1.06], rot: [0, 0, 0.36], explode: [0, 1.1, -1.2] },
-      { id: 't_r_b1', partType: 'ring_blue', step: 2, pos: [-1.68, 1.85, 0.88], explode: [-0.5, 0.5, 1.2] },
-      { id: 't_r_b2', partType: 'ring_blue', step: 2, pos: [-1.68, 1.85, -0.88], explode: [-0.5, 0.5, -1.2] },
-      { id: 't_peg_m1', partType: 'connector_peg', step: 2, pos: [-1.68, 1.85, 0.84], explode: [-0.6, 0.5, 1.7] },
-      { id: 't_peg_m2', partType: 'connector_peg', step: 2, pos: [-1.68, 1.85, -0.84], explode: [-0.6, 0.5, -1.7] },
-      { id: 't_peg_m3', partType: 'connector_peg', step: 2, pos: [0.98, 1.85, 0], scale: [1, 1, 1.9], explode: [0.4, 0.5, 1.3] },
+      { id: 't_r_b1', partType: 'ring_blue', step: 2, pos: [-1.68, 1.87, 0.88], explode: [-0.5, 0.5, 1.2] },
+      { id: 't_r_b2', partType: 'ring_blue', step: 2, pos: [-1.68, 1.87, -0.88], explode: [-0.5, 0.5, -1.2] },
+      { id: 't_peg_m1', partType: 'connector_peg', step: 2, pos: [-1.68, 1.87, 0.84], explode: [-0.6, 0.5, 1.7] },
+      { id: 't_peg_m2', partType: 'connector_peg', step: 2, pos: [-1.68, 1.87, -0.84], explode: [-0.6, 0.5, -1.7] },
 
       // Step 3: Steering head, handlebars + clamping bolt & vertical handlebar pegs
       { id: 't_head', partType: 'wood_block_1', step: 3, pos: [1.65, 3.22, 0], explode: [0.5, 1.8, 0] },
@@ -100,8 +99,8 @@ export const OFFICIAL_MODELS: BrioModelDef[] = [
       // Step 5: Front wheel + full through-bolt & opposite black hex nut
       { id: 't_f_rim', partType: 'wheel_rim', step: 5, pos: [0, 0, 0], groupId: 'front_wheel', explode: [2.2, 0, 0] },
       { id: 't_f_tire', partType: 'rubber_tire', step: 5, pos: [0, 0, 0], groupId: 'front_wheel', explode: [2.5, 0, 0] },
-      { id: 't_f_bolt', partType: 'bolt_grey', step: 5, pos: [3.45, 1.35, 0.62], scale: [1, 1, 1.32], explode: [2.0, 0, 1.6] },
-      { id: 't_f_nut', partType: 'hex_nut', step: 5, pos: [3.45, 1.35, -1.04], explode: [2.0, 0, -1.6] },
+      { id: 't_f_bolt', partType: 'bolt_grey', step: 5, pos: [3.45, 1.37, 0.62], scale: [1, 1, 1.32], explode: [2.0, 0, 1.6] },
+      { id: 't_f_nut', partType: 'hex_nut', step: 5, pos: [3.45, 1.37, -1.04], explode: [2.0, 0, -1.6] },
     ],
   },
 
@@ -162,46 +161,46 @@ export const OFFICIAL_MODELS: BrioModelDef[] = [
       },
     ],
     parts: [
-      // Step 1: Landing skids + visible pegs pinning cross sleeves & upper struts
-      { id: 'h_skid_l', partType: 'wood_strip_5', step: 1, pos: [0.1, 0.40, 1.38], explode: [0, -0.8, 1.5] },
-      { id: 'h_skid_r', partType: 'wood_strip_5', step: 1, pos: [0.1, 0.40, -1.38], explode: [0, -0.8, -1.5] },
-      { id: 'h_slv_1', partType: 'white_sleeve', step: 1, pos: [1.1, 0.40, 0], scale: [1, 1, 2.08], explode: [0, -0.4, 0] },
-      { id: 'h_slv_2', partType: 'white_sleeve', step: 1, pos: [-1.0, 0.40, 0], scale: [1, 1, 2.08], explode: [0, -0.4, 0] },
-      { id: 'h_strut_l', partType: 'wood_strip_4', step: 1, pos: [0.0, 1.22, 1.38], explode: [0, 0, 1.4] },
-      { id: 'h_strut_r', partType: 'wood_strip_4', step: 1, pos: [0.0, 1.22, -1.38], explode: [0, 0, -1.4] },
-      { id: 'h_peg_s1', partType: 'connector_peg', step: 1, pos: [1.1, 0.40, 1.34], explode: [0.5, -0.5, 2.0] },
-      { id: 'h_peg_s2', partType: 'connector_peg', step: 1, pos: [1.1, 0.40, -1.34], explode: [0.5, -0.5, -2.0] },
-      { id: 'h_peg_s3', partType: 'connector_peg', step: 1, pos: [-1.0, 0.40, 1.34], explode: [-0.5, -0.5, 2.0] },
-      { id: 'h_peg_s4', partType: 'connector_peg', step: 1, pos: [-1.0, 0.40, -1.34], explode: [-0.5, -0.5, -2.0] },
-      { id: 'h_peg_st1', partType: 'connector_peg', step: 1, pos: [1.1, 0.82, 1.38], rot: [Math.PI / 2, 0, 0], explode: [0.4, 0, 2.0] },
-      { id: 'h_peg_st2', partType: 'connector_peg', step: 1, pos: [-1.0, 0.82, 1.38], rot: [Math.PI / 2, 0, 0], explode: [-0.4, 0, 2.0] },
-      { id: 'h_peg_st3', partType: 'connector_peg', step: 1, pos: [1.1, 0.82, -1.38], rot: [Math.PI / 2, 0, 0], explode: [0.4, 0, -2.0] },
-      { id: 'h_peg_st4', partType: 'connector_peg', step: 1, pos: [-1.0, 0.82, -1.38], rot: [Math.PI / 2, 0, 0], explode: [-0.4, 0, -2.0] },
+      // Step 1: Landing skids + visible pegs pinning cross sleeves & upper struts (flush against motor flanks)
+      { id: 'h_skid_l', partType: 'wood_strip_5', step: 1, pos: [0.1, 0.38, 1.10], explode: [0, -0.8, 1.5] },
+      { id: 'h_skid_r', partType: 'wood_strip_5', step: 1, pos: [0.1, 0.38, -1.10], explode: [0, -0.8, -1.5] },
+      { id: 'h_slv_1', partType: 'white_sleeve', step: 1, pos: [1.1, 0.38, 0], scale: [1, 1, 1.56], explode: [0, -0.4, 0] },
+      { id: 'h_slv_2', partType: 'white_sleeve', step: 1, pos: [-1.0, 0.38, 0], scale: [1, 1, 1.56], explode: [0, -0.4, 0] },
+      { id: 'h_strut_l', partType: 'wood_strip_4', step: 1, pos: [0.0, 1.18, 1.10], explode: [0, 0, 1.4] },
+      { id: 'h_strut_r', partType: 'wood_strip_4', step: 1, pos: [0.0, 1.18, -1.10], explode: [0, 0, -1.4] },
+      { id: 'h_peg_s1', partType: 'connector_peg', step: 1, pos: [1.1, 0.38, 1.06], explode: [0.5, -0.5, 2.0] },
+      { id: 'h_peg_s2', partType: 'connector_peg', step: 1, pos: [1.1, 0.38, -1.06], explode: [0.5, -0.5, -2.0] },
+      { id: 'h_peg_s3', partType: 'connector_peg', step: 1, pos: [-1.0, 0.38, 1.06], explode: [-0.5, -0.5, 2.0] },
+      { id: 'h_peg_s4', partType: 'connector_peg', step: 1, pos: [-1.0, 0.38, -1.06], explode: [-0.5, -0.5, -2.0] },
+      { id: 'h_peg_st1', partType: 'connector_peg', step: 1, pos: [1.1, 0.78, 1.10], rot: [Math.PI / 2, 0, 0], explode: [0.4, 0, 2.0] },
+      { id: 'h_peg_st2', partType: 'connector_peg', step: 1, pos: [-1.0, 0.78, 1.10], rot: [Math.PI / 2, 0, 0], explode: [-0.4, 0, 2.0] },
+      { id: 'h_peg_st3', partType: 'connector_peg', step: 1, pos: [1.1, 0.78, -1.10], rot: [Math.PI / 2, 0, 0], explode: [0.4, 0, -2.0] },
+      { id: 'h_peg_st4', partType: 'connector_peg', step: 1, pos: [-1.0, 0.78, -1.10], rot: [Math.PI / 2, 0, 0], explode: [-0.4, 0, -2.0] },
 
-      // Step 2: Nose cabin + connecting pegs
-      { id: 'h_nose_1', partType: 'wood_wedge', step: 2, pos: [1.96, 1.26, 0.52], explode: [1.5, 0, 0.6] },
-      { id: 'h_nose_2', partType: 'wood_wedge', step: 2, pos: [1.96, 1.26, -0.52], explode: [1.5, 0, -0.6] },
-      { id: 'h_cockpit', partType: 'wood_block_1', step: 2, pos: [1.92, 2.26, 0], explode: [1.4, 1.0, 0] },
-      { id: 'h_nose_cap', partType: 'pink_cap', step: 2, pos: [2.66, 2.26, 0], rot: [0, Math.PI / 2, 0], explode: [2.2, 0.8, 0] },
-      { id: 'h_peg_n1', partType: 'connector_peg', step: 2, pos: [1.92, 1.76, 0.34], rot: [Math.PI / 2, 0, 0], explode: [1.6, 0.6, 0.7] },
-      { id: 'h_peg_n2', partType: 'connector_peg', step: 2, pos: [1.92, 1.76, -0.34], rot: [Math.PI / 2, 0, 0], explode: [1.6, 0.6, -0.7] },
+      // Step 2: Nose cabin seated flush against motor front & struts + connecting pegs
+      { id: 'h_nose_1', partType: 'wood_wedge', step: 2, pos: [1.84, 1.24, 0.48], explode: [1.5, 0, 0.6] },
+      { id: 'h_nose_2', partType: 'wood_wedge', step: 2, pos: [1.84, 1.24, -0.48], explode: [1.5, 0, -0.6] },
+      { id: 'h_cockpit', partType: 'wood_block_1', step: 2, pos: [1.80, 2.22, 0], explode: [1.4, 1.0, 0] },
+      { id: 'h_nose_cap', partType: 'pink_cap', step: 2, pos: [2.50, 2.22, 0], rot: [0, Math.PI / 2, 0], explode: [2.2, 0.8, 0] },
+      { id: 'h_peg_n1', partType: 'connector_peg', step: 2, pos: [1.80, 1.74, 0.34], rot: [Math.PI / 2, 0, 0], explode: [1.6, 0.6, 0.7] },
+      { id: 'h_peg_n2', partType: 'connector_peg', step: 2, pos: [1.80, 1.74, -0.34], rot: [Math.PI / 2, 0, 0], explode: [1.6, 0.6, -0.7] },
 
-      // Step 3: Horizontal motor + 4 signature vertical black pegs pinned through the blue motor's fork holes!
+      // Step 3: Horizontal motor pinned directly into left/right landing struts via 4 horizontal mounting pegs!
       { id: 'h_motor', partType: 'motor_unit', step: 3, pos: [-0.35, 2.00, 0], rot: [Math.PI / 2, 0, 0], explode: [0, 1.2, 0] },
-      { id: 'h_peg_m1', partType: 'connector_peg', step: 3, pos: [-1.68, 2.00, 0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 1.92], explode: [-0.8, 1.6, 0.6] },
-      { id: 'h_peg_m2', partType: 'connector_peg', step: 3, pos: [-1.68, 2.00, -0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 1.92], explode: [-0.8, 1.6, -0.6] },
-      { id: 'h_peg_m3', partType: 'connector_peg', step: 3, pos: [0.98, 2.00, 0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 1.92], explode: [0.8, 1.6, 0.6] },
-      { id: 'h_peg_m4', partType: 'connector_peg', step: 3, pos: [0.98, 2.00, -0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 1.92], explode: [0.8, 1.6, -0.6] },
+      { id: 'h_peg_m1', partType: 'connector_peg', step: 3, pos: [-1.50, 1.40, 0.90], explode: [-0.8, 1.2, 1.8] },
+      { id: 'h_peg_m2', partType: 'connector_peg', step: 3, pos: [-1.50, 1.40, -0.90], explode: [-0.8, 1.2, -1.8] },
+      { id: 'h_peg_m3', partType: 'connector_peg', step: 3, pos: [0.98, 1.40, 0.90], explode: [0.8, 1.2, 1.8] },
+      { id: 'h_peg_m4', partType: 'connector_peg', step: 3, pos: [0.98, 1.40, -0.90], explode: [0.8, 1.2, -1.8] },
 
-      // Step 4: Tail boom & tail fin + clamping tail bolt & hex nut
-      { id: 'h_tail_l', partType: 'yellow_strip_5', step: 4, pos: [-2.65, 2.24, 1.04], rot: [0, 0, -0.10], explode: [-1.8, 0.6, 0.8] },
-      { id: 'h_tail_r', partType: 'yellow_strip_5', step: 4, pos: [-2.65, 2.24, -1.04], rot: [0, 0, -0.10], explode: [-1.8, 0.6, -0.8] },
+      // Step 4: Tail boom & tail fin + clamping tail bolt, hex nut & flush tail bracket/cap
+      { id: 'h_tail_l', partType: 'yellow_strip_5', step: 4, pos: [-2.65, 2.24, 1.02], rot: [0, 0, -0.10], explode: [-1.8, 0.6, 0.8] },
+      { id: 'h_tail_r', partType: 'yellow_strip_5', step: 4, pos: [-2.65, 2.24, -1.02], rot: [0, 0, -0.10], explode: [-1.8, 0.6, -0.8] },
       { id: 'h_tail_blk', partType: 'wood_block_1', step: 4, pos: [-4.65, 2.46, 0], explode: [-2.6, 0.8, 0] },
       { id: 'h_tail_fin', partType: 'wood_strip_3', step: 4, pos: [-4.95, 3.30, 0.72], rot: [0, 0, 1.28], explode: [-3.0, 1.6, 0.8] },
-      { id: 'h_tail_lbr', partType: 'green_l_bracket', step: 4, pos: [-4.72, 3.24, -0.60], explode: [-2.8, 1.2, -1.0] },
-      { id: 'h_tail_cap', partType: 'green_cap', step: 4, pos: [-5.40, 2.46, 0], rot: [0, -Math.PI / 2, 0], explode: [-3.2, 0.8, 0] },
-      { id: 'h_peg_t1', partType: 'connector_peg', step: 4, pos: [-1.68, 2.14, 0.94], explode: [-1.4, 0.8, 1.6] },
-      { id: 'h_peg_t2', partType: 'connector_peg', step: 4, pos: [-1.68, 2.14, -0.94], explode: [-1.4, 0.8, -1.6] },
+      { id: 'h_tail_lbr', partType: 'green_l_bracket', step: 4, pos: [-4.65, 3.18, -0.24], explode: [-2.8, 1.2, -1.0] },
+      { id: 'h_tail_cap', partType: 'green_cap', step: 4, pos: [-5.34, 2.46, 0], rot: [0, -Math.PI / 2, 0], explode: [-3.2, 0.8, 0] },
+      { id: 'h_peg_t1', partType: 'connector_peg', step: 4, pos: [-1.15, 2.14, 0.86], explode: [-1.4, 0.8, 1.6] },
+      { id: 'h_peg_t2', partType: 'connector_peg', step: 4, pos: [-1.15, 2.14, -0.86], explode: [-1.4, 0.8, -1.6] },
       { id: 'h_bolt_t', partType: 'bolt_grey', step: 4, pos: [-4.65, 2.46, 0.90], scale: [1, 1, 1.45], explode: [-2.8, 0.8, 1.8] },
       { id: 'h_nut_t', partType: 'hex_nut', step: 4, pos: [-4.65, 2.46, -1.26], explode: [-2.8, 0.8, -1.8] },
 
@@ -317,13 +316,13 @@ export const OFFICIAL_MODELS: BrioModelDef[] = [
       },
     ],
     parts: [
-      // Step 1: Base plate + 2-hole block + iconic twin grey bolts & rear hex nuts
+      // Step 1: Base plate + 2-hole block + iconic twin vertical grey bolts & hex nut collars
       { id: 'f_base', partType: 'base_plate', step: 1, pos: [-0.35, 0.17, 0], explode: [0, -1.2, 0] },
       { id: 'f_blk', partType: 'wood_block_2', step: 1, pos: [-0.35, 0.83, 0], explode: [0, -0.5, 0] },
-      { id: 'f_bolt1', partType: 'bolt_grey', step: 1, pos: [-0.85, 0.83, 0.30], explode: [-0.5, -0.5, 1.5] },
-      { id: 'f_bolt2', partType: 'bolt_grey', step: 1, pos: [0.15, 0.83, 0.30], explode: [0.5, -0.5, 1.5] },
-      { id: 'f_nut1', partType: 'hex_nut', step: 1, pos: [-0.85, 0.83, -0.60], explode: [-0.5, -0.5, -1.5] },
-      { id: 'f_nut2', partType: 'hex_nut', step: 1, pos: [0.15, 0.83, -0.60], explode: [0.5, -0.5, -1.5] },
+      { id: 'f_bolt1', partType: 'bolt_grey', step: 1, pos: [-0.85, 0.98, 0], rot: [-Math.PI / 2, 0, 0], scale: [1, 1, 0.72], explode: [-0.5, -0.5, 1.5] },
+      { id: 'f_bolt2', partType: 'bolt_grey', step: 1, pos: [0.15, 0.98, 0], rot: [-Math.PI / 2, 0, 0], scale: [1, 1, 0.72], explode: [0.5, -0.5, 1.5] },
+      { id: 'f_nut1', partType: 'hex_nut', step: 1, pos: [-0.85, 1.38, 0], rot: [Math.PI / 2, 0, 0], explode: [-0.5, 0.2, 1.5] },
+      { id: 'f_nut2', partType: 'hex_nut', step: 1, pos: [0.15, 1.38, 0], rot: [Math.PI / 2, 0, 0], explode: [0.5, 0.2, 1.5] },
 
       // Step 2: Twin green pillars + side locking pegs into base block
       { id: 'f_p_l', partType: 'green_strip_7', step: 2, pos: [-1.70, 3.70, 0], rot: [0, 0, Math.PI / 2], explode: [-1.5, 0, 0] },
@@ -354,7 +353,7 @@ export const OFFICIAL_MODELS: BrioModelDef[] = [
       { id: 'f_peg_wl', partType: 'connector_peg', step: 4, pos: [-1.60, 0.22, 0.24], groupId: 'left_wing', explode: [-2.2, 0.4, 2.0] },
       { id: 'f_peg_wr', partType: 'connector_peg', step: 4, pos: [1.60, 0.22, 0.24], groupId: 'right_wing', explode: [2.2, 0.4, 2.0] },
 
-      // Step 5: Yellow linkage rods + connecting snap-pegs + translucent caps
+      // Step 5: Yellow linkage rods + connecting snap-pegs + flush translucent caps
       { id: 'f_rod_l', partType: 'yellow_strip_5', step: 5, pos: [-0.20, 0, 0], rot: [0, 0, 0.42], groupId: 'left_rod', explode: [-1.0, 1.2, 1.8] },
       { id: 'f_rod_r', partType: 'yellow_strip_5', step: 5, pos: [0.20, 0, 0], rot: [0, 0, -0.42], groupId: 'right_rod', explode: [1.0, 1.2, 2.2] },
       { id: 'f_peg_rl1', partType: 'connector_peg', step: 5, pos: [1.22, 0.62, -0.18], groupId: 'left_rod', explode: [-0.2, 1.4, 2.5] },
@@ -362,9 +361,9 @@ export const OFFICIAL_MODELS: BrioModelDef[] = [
       { id: 'f_peg_rr1', partType: 'connector_peg', step: 5, pos: [-1.22, 0.62, -0.34], groupId: 'right_rod', explode: [0.2, 1.4, 2.8] },
       { id: 'f_peg_rr2', partType: 'connector_peg', step: 5, pos: [1.60, -0.62, -0.34], groupId: 'right_rod', explode: [2.2, 1.0, 2.8] },
       { id: 'f_cap_l1', partType: 'pink_cap', step: 5, pos: [-3.60, -0.26, 0.45], groupId: 'left_wing', explode: [-2.6, 0.4, 1.8] },
-      { id: 'f_cap_l2', partType: 'green_cap', step: 5, pos: [-2.55, 0.20, 1.38], groupId: 'left_wing', explode: [-0.8, 0.4, 2.4] },
+      { id: 'f_cap_l2', partType: 'green_cap', step: 5, pos: [-3.18, 0.78, 0.46], rot: [0, -Math.PI / 2, 0], groupId: 'left_wing', explode: [-2.4, 0.8, 1.8] },
       { id: 'f_cap_r1', partType: 'pink_cap', step: 5, pos: [3.60, -0.26, 0.45], groupId: 'right_wing', explode: [2.6, 0.4, 1.8] },
-      { id: 'f_cap_r2', partType: 'green_cap', step: 5, pos: [2.55, 0.20, 1.38], groupId: 'right_wing', explode: [0.8, 0.4, 2.4] },
+      { id: 'f_cap_r2', partType: 'green_cap', step: 5, pos: [3.18, 0.78, 0.46], rot: [0, Math.PI / 2, 0], groupId: 'right_wing', explode: [2.4, 0.8, 1.8] },
     ],
   },
 ];

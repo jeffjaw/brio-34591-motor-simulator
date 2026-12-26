@@ -205,20 +205,20 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       { id: 'fw_b2', partType: 'wood_block_2', step: 1, pos: [1.00, 0.83, -0.35], rot: [0, Math.PI / 2, 0], explode: [1.4, -0.4, 0] },
       { id: 'fw_w1', partType: 'wood_wedge', step: 1, pos: [-1.70, 0.84, -1.90], rot: [0, -Math.PI / 2, 0], explode: [-1.2, 0, -1.4] },
       { id: 'fw_w2', partType: 'wood_wedge', step: 1, pos: [1.00, 0.84, -1.90], rot: [0, -Math.PI / 2, 0], explode: [1.2, 0, -1.4] },
-      { id: 'fw_bolt1', partType: 'bolt_grey', step: 1, pos: [-1.70, 0.83, 0.45], explode: [-1.4, -0.4, 1.4] },
-      { id: 'fw_bolt2', partType: 'bolt_grey', step: 1, pos: [1.00, 0.83, 0.45], explode: [1.4, -0.4, 1.4] },
-      { id: 'fw_nut1', partType: 'hex_nut', step: 1, pos: [-1.70, 0.83, -1.40], explode: [-1.4, -0.4, -1.6] },
-      { id: 'fw_nut2', partType: 'hex_nut', step: 1, pos: [1.00, 0.83, -1.40], explode: [1.4, -0.4, -1.6] },
+      { id: 'fw_bolt1', partType: 'bolt_grey', step: 1, pos: [-1.70, 0.83, -1.10], explode: [-1.4, -0.4, 1.4] },
+      { id: 'fw_bolt2', partType: 'bolt_grey', step: 1, pos: [1.00, 0.83, -1.10], explode: [1.4, -0.4, 1.4] },
+      { id: 'fw_nut1', partType: 'hex_nut', step: 1, pos: [-1.70, 0.83, -2.44], explode: [-1.4, -0.4, -1.8] },
+      { id: 'fw_nut2', partType: 'hex_nut', step: 1, pos: [1.00, 0.83, -2.44], explode: [1.4, -0.4, -1.8] },
 
       // Step 2: Twin tall wooden towers + exterior rear braces + locking pegs
       { id: 'fw_col_l', partType: 'wood_strip_5', step: 2, pos: [-1.70, 3.72, -0.35], rot: [0, 0, Math.PI / 2], explode: [-1.5, 0.5, 0] },
       { id: 'fw_col_r', partType: 'wood_strip_5', step: 2, pos: [1.00, 3.72, -0.35], rot: [0, 0, Math.PI / 2], explode: [1.5, 0.5, 0] },
-      { id: 'fw_brace_l', partType: 'wood_strip_4', step: 2, pos: [-2.36, 2.75, -1.45], rot: [0, Math.PI / 2, 0.92], explode: [-1.8, 0.2, -1.2] },
-      { id: 'fw_brace_r', partType: 'wood_strip_4', step: 2, pos: [1.66, 2.75, -1.45], rot: [0, Math.PI / 2, 0.92], explode: [1.8, 0.2, -1.2] },
-      { id: 'fw_peg_br1', partType: 'connector_peg', step: 2, pos: [-2.05, 3.85, -0.35], rot: [0, Math.PI / 2, 0], explode: [-2.6, 0.5, -0.3] },
-      { id: 'fw_peg_br2', partType: 'connector_peg', step: 2, pos: [1.35, 3.85, -0.35], rot: [0, Math.PI / 2, 0], explode: [2.6, 0.5, -0.3] },
-      { id: 'fw_peg_br3', partType: 'connector_peg', step: 2, pos: [-2.05, 1.15, -1.90], rot: [0, Math.PI / 2, 0], explode: [-2.6, 0, -2.0] },
-      { id: 'fw_peg_br4', partType: 'connector_peg', step: 2, pos: [1.35, 1.15, -1.90], rot: [0, Math.PI / 2, 0], explode: [2.6, 0, -2.0] },
+      { id: 'fw_brace_l', partType: 'wood_strip_4', step: 2, pos: [-2.38, 2.38, -1.12], rot: [0, Math.PI / 2, -0.92], explode: [-1.8, 0.2, -1.2] },
+      { id: 'fw_brace_r', partType: 'wood_strip_4', step: 2, pos: [1.68, 2.38, -1.12], rot: [0, Math.PI / 2, -0.92], explode: [1.8, 0.2, -1.2] },
+      { id: 'fw_peg_br1', partType: 'connector_peg', step: 2, pos: [-2.12, 3.55, -0.35], rot: [0, Math.PI / 2, 0], explode: [-2.6, 0.5, -0.3] },
+      { id: 'fw_peg_br2', partType: 'connector_peg', step: 2, pos: [1.42, 3.55, -0.35], rot: [0, Math.PI / 2, 0], explode: [2.6, 0.5, -0.3] },
+      { id: 'fw_peg_br3', partType: 'connector_peg', step: 2, pos: [-2.14, 1.12, -1.94], rot: [0, Math.PI / 2, 0], explode: [-2.6, 0, -2.0] },
+      { id: 'fw_peg_br4', partType: 'connector_peg', step: 2, pos: [1.44, 1.12, -1.94], rot: [0, Math.PI / 2, 0], explode: [2.6, 0, -2.0] },
 
       // Step 3: Elevated motor + 4 visible motor fork through-pegs + drive axle stack
       { id: 'fw_motor', partType: 'motor_unit', step: 3, pos: [-0.35, 5.35, -0.35], explode: [0, 1.5, -1.0] },
@@ -282,21 +282,21 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
     motionGroups: [
       {
         id: 'rover_rear',
-        pivot: [-1.1, 1.35, 0],
+        pivot: [-1.10, 1.37, 0],
         type: 'wheelRoll',
         axis: 'z',
         speed: -3.8,
       },
       {
         id: 'rover_front',
-        pivot: [3.90, 1.35, 0],
+        pivot: [3.55, 1.37, 0],
         type: 'wheelRoll',
         axis: 'z',
         speed: -3.8,
       },
       {
         id: 'rover_antenna',
-        pivot: [1.55, 5.20, 0],
+        pivot: [1.20, 5.84, 0],
         type: 'oscillate',
         axis: 'y',
         speed: 2.2,
@@ -311,28 +311,28 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       },
       {
         step: 2,
-        title: '鋪設綠色長條寬體車架與固定銷',
-        instruction: '把兩條綠色七孔長條固定在馬達上方兩側並向前延伸，以黑色卡榫銷鎖固中段厚木塊與車頭斜角木塊。',
+        title: '安裝馬達立柱與綠色長條車架',
+        instruction: '在馬達前後夾縫中插入兩根垂直黑色三孔連桿並壓入貫穿卡榫，上方鎖上綠色七孔長條與中央雙孔厚木塊構成堅固底盤。',
       },
       {
         step: 3,
-        title: '安裝前導輪懸吊支架與輪軸螺絲',
-        instruction: '在綠色底盤最前端以卡榫鎖上兩個綠色 L 型轉角向下延伸，裝入第三顆輪胎並穿入灰色長螺絲與六角螺母。',
+        title: '安裝前導輪雙叉懸吊與輪軸螺絲',
+        instruction: '在綠色底盤前端以黑色卡榫鎖上兩根垂直黑色連桿前叉向下夾住第三顆輪胎，穿入灰色長螺絲與六角螺母鎖固。',
       },
       {
         step: 4,
         title: '搭建實木儀表艙與太陽能翼',
-        instruction: '在車身中央上方鎖上兩根五孔長木條與白色 4×4 底板作為太陽能集電甲板，四角壓入黑色卡榫固定！',
+        instruction: '在車身中央鎖上兩根五孔長木條、車頭斜角木塊與白色 4×4 太陽能集電甲板，四角壓入黑色卡榫固定！',
       },
       {
         step: 5,
-        title: '架設探測雷達天線',
-        instruction: '於車頭立起三孔短木條天線桅杆，頂端以短螺絲固定單孔木塊、黑色連桿與雙色透明圓帽光學鏡頭。',
+        title: '架設探測雷達天線與雙鏡頭',
+        instruction: '於中段木塊立起三孔短木條天線桅杆，頂端以卡榫與短螺絲固定單孔木塊、雙綠色 L 型天線與透明圓帽鏡頭。',
       },
     ],
     parts: [
-      // Step 1: Rear drive
-      { id: 'mr_motor', partType: 'motor_unit', step: 1, pos: [-1.45, 1.35, 0], explode: [-1.0, 0.5, 0] },
+      // Step 1: Rear drive (tires seated exactly on tabletop y = 0.00)
+      { id: 'mr_motor', partType: 'motor_unit', step: 1, pos: [-1.45, 1.37, 0], explode: [-1.0, 0.5, 0] },
       { id: 'mr_axle', partType: 'drive_axle', step: 1, pos: [0, 0, 0], groupId: 'rover_rear', explode: [0, 0, 1.2] },
       { id: 'mr_hub1', partType: 'motor_hub', step: 1, pos: [0, 0, 0.98], groupId: 'rover_rear', explode: [0, 0, 1.6] },
       { id: 'mr_hub2', partType: 'motor_hub', step: 1, pos: [0, 0, -0.98], rot: [0, Math.PI, 0], groupId: 'rover_rear', explode: [0, 0, -1.6] },
@@ -341,47 +341,55 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       { id: 'mr_rim2', partType: 'wheel_rim', step: 1, pos: [0, 0, -1.50], groupId: 'rover_rear', explode: [0, 0, -2.3] },
       { id: 'mr_tire2', partType: 'rubber_tire', step: 1, pos: [0, 0, -1.50], groupId: 'rover_rear', explode: [0, 0, -2.7] },
 
-      // Step 2: Green side rails + visible motor fork & chassis locking pegs
-      { id: 'mr_g1', partType: 'green_strip_7', step: 2, pos: [0.55, 2.54, 0.98], explode: [0, 0.5, 1.4] },
-      { id: 'mr_g2', partType: 'green_strip_7', step: 2, pos: [0.55, 2.54, -0.98], explode: [0, 0.5, -1.4] },
-      { id: 'mr_blk', partType: 'wood_block_2', step: 2, pos: [1.05, 1.85, 0], explode: [0.3, 0.8, 0] },
-      { id: 'mr_wdg1', partType: 'wood_wedge', step: 2, pos: [3.45, 3.68, 0.49], explode: [1.2, 0.8, 0.6] },
-      { id: 'mr_wdg2', partType: 'wood_wedge', step: 2, pos: [3.45, 3.68, -0.49], explode: [1.2, 0.8, -0.6] },
-      { id: 'mr_peg_m1', partType: 'connector_peg', step: 2, pos: [-2.78, 1.85, 0], scale: [1, 1, 1.92], explode: [-1.5, 0.5, 1.4] },
-      { id: 'mr_peg_m2', partType: 'connector_peg', step: 2, pos: [-0.12, 1.85, 0], scale: [1, 1, 1.92], explode: [0.2, 0.5, 1.4] },
-      { id: 'mr_peg_c1', partType: 'connector_peg', step: 2, pos: [1.05, 2.38, 0.98], rot: [Math.PI / 2, 0, 0], explode: [0.4, 0.8, 1.6] },
-      { id: 'mr_peg_c2', partType: 'connector_peg', step: 2, pos: [1.05, 2.38, -0.98], rot: [Math.PI / 2, 0, 0], explode: [0.4, 0.8, -1.6] },
+      // Step 2: Vertical motor fork risers + green side rails + center wood block + through-pegs
+      { id: 'mr_rise_b', partType: 'black_link_3', step: 2, pos: [-2.78, 2.15, 0], rot: [0, 0, Math.PI / 2], explode: [-1.8, 0.6, 0] },
+      { id: 'mr_rise_f', partType: 'black_link_3', step: 2, pos: [-0.12, 2.15, 0], rot: [0, 0, Math.PI / 2], explode: [-0.2, 0.6, 0] },
+      { id: 'mr_g1', partType: 'green_strip_7', step: 2, pos: [0.55, 2.59, 0.74], explode: [0, 0.5, 1.4] },
+      { id: 'mr_g2', partType: 'green_strip_7', step: 2, pos: [0.55, 2.59, -0.74], explode: [0, 0.5, -1.4] },
+      { id: 'mr_blk', partType: 'wood_block_2', step: 2, pos: [1.20, 2.59, 0], explode: [0.4, 0.8, 0] },
+      { id: 'mr_peg_m1', partType: 'connector_peg', step: 2, pos: [-2.78, 1.87, 0], scale: [1, 1, 1.92], explode: [-1.8, 0.5, 1.4] },
+      { id: 'mr_peg_m2', partType: 'connector_peg', step: 2, pos: [-0.12, 1.87, 0], scale: [1, 1, 1.92], explode: [-0.2, 0.5, 1.4] },
+      { id: 'mr_peg_rm1', partType: 'connector_peg', step: 2, pos: [-2.78, 2.59, 0], scale: [1, 1, 1.92], explode: [-1.8, 0.9, 1.6] },
+      { id: 'mr_peg_rm2', partType: 'connector_peg', step: 2, pos: [-0.12, 2.59, 0], scale: [1, 1, 1.92], explode: [-0.2, 0.9, 1.6] },
+      { id: 'mr_peg_c1', partType: 'connector_peg', step: 2, pos: [0.70, 2.59, 0], scale: [1, 1, 1.92], explode: [0.3, 0.9, 1.6] },
+      { id: 'mr_peg_c2', partType: 'connector_peg', step: 2, pos: [1.70, 2.59, 0], scale: [1, 1, 1.92], explode: [0.7, 0.9, 1.6] },
 
-      // Step 3: Front caster wheel + through-bolt & opposite hex nut + bracket pegs
-      { id: 'mr_lbr1', partType: 'green_l_bracket', step: 3, pos: [3.85, 1.68, 0.56], rot: [0, 0, -Math.PI / 2], explode: [1.6, 0, 1.0] },
-      { id: 'mr_lbr2', partType: 'green_l_bracket', step: 3, pos: [3.85, 1.68, -0.56], rot: [0, 0, -Math.PI / 2], explode: [1.6, 0, -1.0] },
+      // Step 3: Solid bolted twin vertical front forks + grounded front tire + axle through-bolt & hex nut
+      { id: 'mr_fork1', partType: 'black_link_3', step: 3, pos: [3.55, 2.15, 0.45], rot: [0, 0, Math.PI / 2], explode: [1.6, 0, 1.0] },
+      { id: 'mr_fork2', partType: 'black_link_3', step: 3, pos: [3.55, 2.15, -0.45], rot: [0, 0, Math.PI / 2], explode: [1.6, 0, -1.0] },
       { id: 'mr_frim', partType: 'wheel_rim', step: 3, pos: [0, 0, 0], groupId: 'rover_front', explode: [2.0, -0.4, 0] },
       { id: 'mr_ftire', partType: 'rubber_tire', step: 3, pos: [0, 0, 0], groupId: 'rover_front', explode: [2.3, -0.4, 0] },
-      { id: 'mr_fbolt', partType: 'bolt_grey', step: 3, pos: [3.90, 1.35, 0.48], scale: [1, 1, 1.18], explode: [2.0, 0, 1.4] },
-      { id: 'mr_fnut', partType: 'hex_nut', step: 3, pos: [3.90, 1.35, -0.88], explode: [2.0, 0, -1.4] },
-      { id: 'mr_peg_f1', partType: 'connector_peg', step: 3, pos: [3.55, 2.54, 0.78], explode: [1.8, 0.6, 1.6] },
-      { id: 'mr_peg_f2', partType: 'connector_peg', step: 3, pos: [3.55, 2.54, -0.78], explode: [1.8, 0.6, -1.6] },
+      { id: 'mr_fbolt', partType: 'bolt_grey', step: 3, pos: [3.55, 1.37, 0.45], scale: [1, 1, 1.25], explode: [2.0, 0, 1.4] },
+      { id: 'mr_fnut', partType: 'hex_nut', step: 3, pos: [3.55, 1.37, -0.74], explode: [2.0, 0, -1.4] },
+      { id: 'mr_peg_f1', partType: 'connector_peg', step: 3, pos: [3.55, 2.59, 0.62], scale: [1, 1, 0.85], explode: [1.8, 0.6, 1.6] },
+      { id: 'mr_peg_f2', partType: 'connector_peg', step: 3, pos: [3.55, 2.59, -0.62], scale: [1, 1, 0.85], explode: [1.8, 0.6, -1.6] },
 
-      // Step 4: Upper wooden rails + solar deck + 4 corner deck pegs & rail clamps
-      { id: 'mr_w1', partType: 'wood_strip_5', step: 4, pos: [-0.05, 3.28, 0.98], explode: [0, 1.4, 0.9] },
-      { id: 'mr_w2', partType: 'wood_strip_5', step: 4, pos: [-0.05, 3.28, -0.98], explode: [0, 1.4, -0.9] },
-      { id: 'mr_deck', partType: 'base_plate', step: 4, pos: [-0.55, 3.86, 0], scale: [0.68, 1, 0.62], explode: [-0.4, 2.2, 0] },
-      { id: 'mr_y1', partType: 'yellow_strip_5', step: 4, pos: [-0.55, 4.18, 0.85], rot: [Math.PI / 2, 0, 0], scale: [0.62, 1, 1], explode: [-0.4, 2.5, 1.2] },
-      { id: 'mr_y2', partType: 'yellow_strip_5', step: 4, pos: [-0.55, 4.18, -0.85], rot: [Math.PI / 2, 0, 0], scale: [0.62, 1, 1], explode: [-0.4, 2.5, -1.2] },
-      { id: 'mr_peg_d1', partType: 'connector_peg', step: 4, pos: [0.45, 3.92, 0.85], rot: [Math.PI / 2, 0, 0], explode: [0.2, 2.8, 1.2] },
-      { id: 'mr_peg_d2', partType: 'connector_peg', step: 4, pos: [-1.55, 3.92, 0.85], rot: [Math.PI / 2, 0, 0], explode: [-1.0, 2.8, 1.2] },
-      { id: 'mr_peg_d3', partType: 'connector_peg', step: 4, pos: [0.45, 3.92, -0.85], rot: [Math.PI / 2, 0, 0], explode: [0.2, 2.8, -1.2] },
-      { id: 'mr_peg_d4', partType: 'connector_peg', step: 4, pos: [-1.55, 3.92, -0.85], rot: [Math.PI / 2, 0, 0], explode: [-1.0, 2.8, -1.2] },
-      { id: 'mr_peg_r1', partType: 'connector_peg', step: 4, pos: [-1.55, 2.92, 0.98], rot: [Math.PI / 2, 0, 0], explode: [-0.8, 1.6, 1.4] },
-      { id: 'mr_peg_r2', partType: 'connector_peg', step: 4, pos: [-1.55, 2.92, -0.98], rot: [Math.PI / 2, 0, 0], explode: [-0.8, 1.6, -1.4] },
+      // Step 4: Upper wooden rails + front nose wedges seated on rails + solar deck + 4 corner pegs
+      { id: 'mr_w1', partType: 'wood_strip_5', step: 4, pos: [-0.35, 3.34, 0.74], explode: [0, 1.4, 0.9] },
+      { id: 'mr_w2', partType: 'wood_strip_5', step: 4, pos: [-0.35, 3.34, -0.74], explode: [0, 1.4, -0.9] },
+      { id: 'mr_wdg1', partType: 'wood_wedge', step: 4, pos: [2.74, 3.40, 0.78], explode: [1.4, 1.0, 0.9] },
+      { id: 'mr_wdg2', partType: 'wood_wedge', step: 4, pos: [2.74, 3.40, -0.78], explode: [1.4, 1.0, -0.9] },
+      { id: 'mr_peg_w1', partType: 'connector_peg', step: 4, pos: [2.74, 2.92, 0.74], rot: [Math.PI / 2, 0, 0], explode: [1.4, 0.9, 1.5] },
+      { id: 'mr_peg_w2', partType: 'connector_peg', step: 4, pos: [2.74, 2.92, -0.74], rot: [Math.PI / 2, 0, 0], explode: [1.4, 0.9, -1.5] },
+      { id: 'mr_deck', partType: 'base_plate', step: 4, pos: [-0.85, 3.92, 0], scale: [0.68, 1, 0.62], explode: [-0.4, 2.2, 0] },
+      { id: 'mr_y1', partType: 'yellow_strip_5', step: 4, pos: [-0.85, 4.24, 0.74], rot: [Math.PI / 2, 0, 0], scale: [0.62, 1, 1], explode: [-0.4, 2.5, 1.2] },
+      { id: 'mr_y2', partType: 'yellow_strip_5', step: 4, pos: [-0.85, 4.24, -0.74], rot: [Math.PI / 2, 0, 0], scale: [0.62, 1, 1], explode: [-0.4, 2.5, -1.2] },
+      { id: 'mr_peg_d1', partType: 'connector_peg', step: 4, pos: [0.05, 3.94, 0.74], rot: [Math.PI / 2, 0, 0], explode: [0.2, 2.8, 1.2] },
+      { id: 'mr_peg_d2', partType: 'connector_peg', step: 4, pos: [-1.75, 3.94, 0.74], rot: [Math.PI / 2, 0, 0], explode: [-1.0, 2.8, 1.2] },
+      { id: 'mr_peg_d3', partType: 'connector_peg', step: 4, pos: [0.05, 3.94, -0.74], rot: [Math.PI / 2, 0, 0], explode: [0.2, 2.8, -1.2] },
+      { id: 'mr_peg_d4', partType: 'connector_peg', step: 4, pos: [-1.75, 3.94, -0.74], rot: [Math.PI / 2, 0, 0], explode: [-1.0, 2.8, -1.2] },
+      { id: 'mr_peg_r1', partType: 'connector_peg', step: 4, pos: [-1.55, 2.94, 0.74], rot: [Math.PI / 2, 0, 0], explode: [-0.8, 1.6, 1.4] },
+      { id: 'mr_peg_r2', partType: 'connector_peg', step: 4, pos: [-1.55, 2.94, -0.74], rot: [Math.PI / 2, 0, 0], explode: [-0.8, 1.6, -1.4] },
 
-      // Step 5: Camera mast + rotating head & visible top/pivot fasteners
-      { id: 'mr_mast', partType: 'wood_strip_3', step: 5, pos: [1.55, 3.74, 0], rot: [0, 0, Math.PI / 2], explode: [0.8, 2.0, 0] },
-      { id: 'mr_peg_ms', partType: 'connector_peg', step: 5, pos: [1.55, 2.38, 0], rot: [Math.PI / 2, 0, 0], explode: [0.8, 1.4, 0] },
-      { id: 'mr_head', partType: 'wood_block_1', step: 5, pos: [0, 0.46, 0], groupId: 'rover_antenna', explode: [0.8, 2.8, 0] },
-      { id: 'mr_eye1', partType: 'pink_cap', step: 5, pos: [0.72, 0.46, 0.42], rot: [0, Math.PI / 2, 0], groupId: 'rover_antenna', explode: [1.5, 2.8, 0.4] },
-      { id: 'mr_eye2', partType: 'green_cap', step: 5, pos: [0.72, 0.46, -0.42], rot: [0, Math.PI / 2, 0], groupId: 'rover_antenna', explode: [1.5, 2.8, -0.4] },
-      { id: 'mr_dish', partType: 'black_link_3', step: 5, pos: [-0.30, 1.38, 0], rot: [0, 0, 0.35], groupId: 'rover_antenna', explode: [0.2, 3.4, 0] },
+      // Step 5: Camera mast + flush rotating sensor head, stereo L-bracket antennae & fasteners
+      { id: 'mr_mast', partType: 'wood_strip_3', step: 5, pos: [1.20, 4.46, 0], rot: [0, 0, Math.PI / 2], explode: [0.8, 2.0, 0] },
+      { id: 'mr_peg_ms', partType: 'connector_peg', step: 5, pos: [1.20, 3.07, 0], rot: [Math.PI / 2, 0, 0], explode: [0.8, 1.4, 0] },
+      { id: 'mr_peg_ant', partType: 'connector_peg', step: 5, pos: [0, 0.0, 0], rot: [Math.PI / 2, 0, 0], groupId: 'rover_antenna', explode: [0.8, 2.4, 0] },
+      { id: 'mr_head', partType: 'wood_block_1', step: 5, pos: [0, 0.49, 0], groupId: 'rover_antenna', explode: [0.8, 2.8, 0] },
+      { id: 'mr_eye1', partType: 'pink_cap', step: 5, pos: [0.68, 0.49, 0.42], rot: [0, Math.PI / 2, 0], groupId: 'rover_antenna', explode: [1.5, 2.8, 0.4] },
+      { id: 'mr_eye2', partType: 'green_cap', step: 5, pos: [0.68, 0.49, -0.42], rot: [0, Math.PI / 2, 0], groupId: 'rover_antenna', explode: [1.5, 2.8, -0.4] },
+      { id: 'mr_lbr1', partType: 'green_l_bracket', step: 5, pos: [0, 1.22, 0.26], groupId: 'rover_antenna', explode: [0.4, 3.4, 0.5] },
+      { id: 'mr_lbr2', partType: 'green_l_bracket', step: 5, pos: [0, 1.22, -0.26], rot: [0, Math.PI, 0], groupId: 'rover_antenna', explode: [0.4, 3.4, -0.5] },
       { id: 'mr_bsh_ant', partType: 'bolt_short', step: 5, pos: [0, 1.15, 0], rot: [-Math.PI / 2, 0, 0], groupId: 'rover_antenna', explode: [0.5, 3.8, 0] },
     ],
   },
@@ -539,14 +547,14 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       { id: 'rt_base', partType: 'base_plate', step: 1, pos: [-0.35, 0.17, 0], explode: [0, -1.2, 0] },
       { id: 'rt_b1', partType: 'wood_block_2', step: 1, pos: [-0.35, 0.83, 1.48], explode: [0, -0.4, 1.2] },
       { id: 'rt_b2', partType: 'wood_block_2', step: 1, pos: [-0.35, 0.83, -1.48], explode: [0, -0.4, -1.2] },
-      { id: 'rt_leg1', partType: 'wood_strip_4', step: 1, pos: [-1.74, 2.26, 1.48], rot: [0, 0, Math.PI / 2], explode: [-1.0, 0, 1.4] },
-      { id: 'rt_leg2', partType: 'wood_strip_4', step: 1, pos: [1.04, 2.26, -1.48], rot: [0, 0, Math.PI / 2], explode: [1.0, 0, -1.4] },
+      { id: 'rt_leg1', partType: 'wood_strip_3', step: 1, pos: [-1.74, 1.74, 1.48], rot: [0, 0, Math.PI / 2], explode: [-1.0, 0, 1.4] },
+      { id: 'rt_leg2', partType: 'wood_strip_3', step: 1, pos: [1.04, 1.74, -1.48], rot: [0, 0, Math.PI / 2], explode: [1.0, 0, -1.4] },
       { id: 'rt_bolt1', partType: 'bolt_grey', step: 1, pos: [-1.62, 0.83, 1.48], rot: [0, -Math.PI / 2, 0], explode: [-2.2, -0.4, 1.5] },
       { id: 'rt_bolt2', partType: 'bolt_grey', step: 1, pos: [0.92, 0.83, -1.48], rot: [0, Math.PI / 2, 0], explode: [2.2, -0.4, -1.5] },
       { id: 'rt_nut1', partType: 'hex_nut', step: 1, pos: [-0.35, 0.83, 2.08], explode: [-0.4, -0.4, 2.2] },
       { id: 'rt_nut2', partType: 'hex_nut', step: 1, pos: [-0.35, 0.83, -2.08], explode: [-0.4, -0.4, -2.2] },
-      { id: 'rt_peg_b1', partType: 'connector_peg', step: 1, pos: [-0.35, 0.83, 1.48], explode: [0, -0.4, 2.0] },
-      { id: 'rt_peg_b2', partType: 'connector_peg', step: 1, pos: [-0.35, 0.83, -1.48], explode: [0, -0.4, -2.0] },
+      { id: 'rt_peg_b1', partType: 'connector_peg', step: 1, pos: [-0.35, 0.42, 1.48], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 0.78], explode: [0, -0.4, 2.0] },
+      { id: 'rt_peg_b2', partType: 'connector_peg', step: 1, pos: [-0.35, 0.42, -1.48], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 0.78], explode: [0, -0.4, -2.0] },
 
       // Step 2: Horizontal motor + 4 visible vertical fork through-pegs + side wedges
       { id: 'rt_motor', partType: 'motor_unit', step: 2, pos: [-0.35, 2.25, 0], rot: [Math.PI / 2, 0, 0], explode: [0, 0.8, 0] },
@@ -562,22 +570,23 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       { id: 'rt_slv', partType: 'white_sleeve', step: 3, pos: [0, -0.04, 0], rot: [Math.PI / 2, 0, 0], groupId: 'radar_dish', explode: [0, 1.7, 0] },
       { id: 'rt_hub', partType: 'motor_hub', step: 3, pos: [0, 0.72, 0], rot: [Math.PI / 2, 0, 0], groupId: 'radar_dish', explode: [0, 2.1, 0] },
 
-      // Step 4: Radar dish + visible mounting pegs & short bolt
+      // Step 4: Radar dish & rear boom solidly bolted to the mast L-bracket
       { id: 'rt_lbr', partType: 'green_l_bracket', step: 4, pos: [0, 1.18, 0], groupId: 'radar_dish', explode: [0, 2.5, 0] },
-      { id: 'rt_rim', partType: 'wheel_rim', step: 4, pos: [1.10, 2.82, 0], rot: [0, Math.PI / 2, 0], scale: [1.1, 1.1, 1], groupId: 'radar_dish', explode: [0.8, 3.0, 0] },
-      { id: 'rt_y1', partType: 'yellow_strip_5', step: 4, pos: [1.46, 2.82, 0], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.1, 3.4, 0] },
-      { id: 'rt_y2', partType: 'yellow_strip_5', step: 4, pos: [1.74, 2.82, 0], rot: [Math.PI / 2, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.4, 3.8, 0] },
-      { id: 'rt_g1', partType: 'black_link_3', step: 4, pos: [-1.52, 2.82, 0], groupId: 'radar_dish', explode: [-1.0, 2.8, 0] },
-      { id: 'rt_peg_d1', partType: 'connector_peg', step: 4, pos: [1.30, 3.38, 0], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.5, 3.9, 0] },
-      { id: 'rt_peg_d2', partType: 'connector_peg', step: 4, pos: [1.30, 2.26, 0], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.5, 2.8, 0] },
-      { id: 'rt_peg_d3', partType: 'connector_peg', step: 4, pos: [1.30, 2.82, 0.56], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.5, 3.4, 0.6] },
-      { id: 'rt_peg_d4', partType: 'connector_peg', step: 4, pos: [1.30, 2.82, -0.56], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.5, 3.4, -0.6] },
-      { id: 'rt_bsh_d', partType: 'bolt_short', step: 4, pos: [-0.45, 2.82, 0], rot: [0, -Math.PI / 2, 0], groupId: 'radar_dish', explode: [-0.6, 3.4, 0] },
+      { id: 'rt_peg_dish', partType: 'connector_peg', step: 4, pos: [0.85, 1.18, 0], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [0.6, 2.6, 0] },
+      { id: 'rt_rim', partType: 'wheel_rim', step: 4, pos: [1.08, 1.92, 0], rot: [0, Math.PI / 2, 0], scale: [1.1, 1.1, 1], groupId: 'radar_dish', explode: [0.8, 3.0, 0] },
+      { id: 'rt_y1', partType: 'yellow_strip_5', step: 4, pos: [1.44, 1.92, 0], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.1, 3.4, 0] },
+      { id: 'rt_y2', partType: 'yellow_strip_5', step: 4, pos: [1.72, 1.92, 0], rot: [Math.PI / 2, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.4, 3.8, 0] },
+      { id: 'rt_g1', partType: 'black_link_3', step: 4, pos: [-1.52, 1.72, 0], groupId: 'radar_dish', explode: [-1.0, 2.8, 0] },
+      { id: 'rt_peg_d1', partType: 'connector_peg', step: 4, pos: [1.28, 2.48, 0], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.5, 3.9, 0] },
+      { id: 'rt_peg_d2', partType: 'connector_peg', step: 4, pos: [1.28, 1.36, 0], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.5, 2.8, 0] },
+      { id: 'rt_peg_d3', partType: 'connector_peg', step: 4, pos: [1.28, 1.92, 0.56], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.5, 3.4, 0.6] },
+      { id: 'rt_peg_d4', partType: 'connector_peg', step: 4, pos: [1.28, 1.92, -0.56], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.5, 3.4, -0.6] },
+      { id: 'rt_bsh_d', partType: 'bolt_short', step: 4, pos: [-0.26, 1.72, 0], rot: [0, -Math.PI / 2, 0], groupId: 'radar_dish', explode: [-0.6, 3.4, 0] },
 
-      // Step 5: Receiver probe & rear balance cap
-      { id: 'rt_tpin', partType: 'yellow_t_pin', step: 5, pos: [1.95, 2.82, 0], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.8, 3.6, 0] },
-      { id: 'rt_cap1', partType: 'green_cap', step: 5, pos: [2.14, 2.82, 0], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [2.4, 3.8, 0] },
-      { id: 'rt_cap2', partType: 'pink_cap', step: 5, pos: [-3.04, 2.82, 0], rot: [0, -Math.PI / 2, 0], groupId: 'radar_dish', explode: [-1.8, 3.2, 0] },
+      // Step 5: Receiver probe & rear balance cap seated flush
+      { id: 'rt_tpin', partType: 'yellow_t_pin', step: 5, pos: [1.92, 1.92, 0], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [1.8, 3.6, 0] },
+      { id: 'rt_cap1', partType: 'green_cap', step: 5, pos: [2.12, 1.92, 0], rot: [0, Math.PI / 2, 0], groupId: 'radar_dish', explode: [2.4, 3.8, 0] },
+      { id: 'rt_cap2', partType: 'pink_cap', step: 5, pos: [-2.98, 1.72, 0], rot: [0, -Math.PI / 2, 0], groupId: 'radar_dish', explode: [-1.8, 3.2, 0] },
     ],
   },
 
@@ -598,7 +607,7 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
     motionGroups: [
       {
         id: 'cam_wheel',
-        pivot: [-1.05, 2.26, 0],
+        pivot: [-1.05, 2.19, 0],
         type: 'spin',
         axis: 'z',
         speed: 4.5,
@@ -626,12 +635,12 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       {
         step: 1,
         title: '固定白色底板與前後木塊',
-        instruction: '在白色 4×4 底板後端以灰色長螺絲與螺母鎖上雙孔厚木塊，前端用卡榫固定兩塊斜角木塊作為共鳴鼓座。',
+        instruction: '在白色 4×4 底板後端以黑色卡榫鎖上雙孔厚木塊，前端固定兩塊斜角木塊作為共鳴鼓座。',
       },
       {
         step: 2,
         title: '安裝馬達與偏心凸輪轉盤',
-        instruction: '將馬達以黑色卡榫鎖於後方木塊上方，穿入藍色傳動軸與兩片白色輪框，並於偏心孔插入黃色 T 型凸輪銷。',
+        instruction: '將馬達貼合鎖於後方木塊上方並以黑色垂直卡榫固定，穿入藍色傳動軸與兩片白色輪框，並於偏心孔插入黃色 T 型凸輪銷。',
         tip: '左右兩側的凸輪銷要錯開 180° 安裝，兩根鼓棒就會左右交替敲打！',
       },
       {
@@ -651,20 +660,20 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       },
     ],
     parts: [
-      // Step 1: Base & sound blocks + bolts, nuts & drum pegs
+      // Step 1: Base & sound blocks + vertical mounting pegs into base plate
       { id: 'dr_base', partType: 'base_plate', step: 1, pos: [0.45, 0.17, 0], explode: [0, -1.2, 0] },
       { id: 'dr_blk1', partType: 'wood_block_2', step: 1, pos: [-1.40, 0.83, 0], rot: [0, Math.PI / 2, 0], explode: [-1.4, -0.4, 0] },
       { id: 'dr_drum_l', partType: 'wood_wedge', step: 1, pos: [2.45, 0.84, 0.74], explode: [1.5, -0.4, 0.8] },
       { id: 'dr_drum_r', partType: 'wood_wedge', step: 1, pos: [2.45, 0.84, -0.74], explode: [1.5, -0.4, -0.8] },
-      { id: 'dr_bolt_b1', partType: 'bolt_grey', step: 1, pos: [-1.40, 0.83, 0.65], explode: [-1.4, -0.4, 1.6] },
-      { id: 'dr_nut_b1', partType: 'hex_nut', step: 1, pos: [-1.40, 0.83, -1.08], explode: [-1.4, -0.4, -1.6] },
-      { id: 'dr_peg_d1', partType: 'connector_peg', step: 1, pos: [2.45, 0.42, 0.74], rot: [Math.PI / 2, 0, 0], explode: [1.6, -0.8, 0.8] },
-      { id: 'dr_peg_d2', partType: 'connector_peg', step: 1, pos: [2.45, 0.42, -0.74], rot: [Math.PI / 2, 0, 0], explode: [1.6, -0.8, -0.8] },
+      { id: 'dr_peg_b1', partType: 'connector_peg', step: 1, pos: [-1.40, 0.42, 0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 0.78], explode: [-1.4, -0.8, 0.6] },
+      { id: 'dr_peg_b2', partType: 'connector_peg', step: 1, pos: [-1.40, 0.42, -0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 0.78], explode: [-1.4, -0.8, -0.6] },
+      { id: 'dr_peg_d1', partType: 'connector_peg', step: 1, pos: [2.45, 0.42, 0.74], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 0.78], explode: [1.6, -0.8, 0.8] },
+      { id: 'dr_peg_d2', partType: 'connector_peg', step: 1, pos: [2.45, 0.42, -0.74], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 0.78], explode: [1.6, -0.8, -0.8] },
 
-      // Step 2: Motor + visible fork pegs & offset cams
-      { id: 'dr_motor', partType: 'motor_unit', step: 2, pos: [-1.40, 2.26, 0], explode: [-1.5, 1.0, 0] },
-      { id: 'dr_peg_m1', partType: 'connector_peg', step: 2, pos: [-2.73, 1.76, 0], scale: [1, 1, 1.92], explode: [-2.2, 0.8, 1.2] },
-      { id: 'dr_peg_m2', partType: 'connector_peg', step: 2, pos: [-0.07, 1.76, 0], scale: [1, 1, 1.92], explode: [-0.4, 0.8, 1.2] },
+      // Step 2: Motor seated flush on rear wood block + vertical locking pegs & offset cams
+      { id: 'dr_motor', partType: 'motor_unit', step: 2, pos: [-1.40, 2.19, 0], explode: [-1.5, 1.0, 0] },
+      { id: 'dr_peg_m1', partType: 'connector_peg', step: 2, pos: [-1.40, 1.32, 0.50], rot: [Math.PI / 2, 0, 0], explode: [-1.8, 0.8, 1.2] },
+      { id: 'dr_peg_m2', partType: 'connector_peg', step: 2, pos: [-1.40, 1.32, -0.50], rot: [Math.PI / 2, 0, 0], explode: [-1.8, 0.8, -1.2] },
       { id: 'dr_axle', partType: 'drive_axle', step: 2, pos: [0, 0, 0], groupId: 'cam_wheel', explode: [0, 0, 1.0] },
       { id: 'dr_hub1', partType: 'motor_hub', step: 2, pos: [0, 0, 0.98], groupId: 'cam_wheel', explode: [0, 0, 1.5] },
       { id: 'dr_rim1', partType: 'wheel_rim', step: 2, pos: [0, 0, 1.44], groupId: 'cam_wheel', explode: [0, 0, 2.0] },
@@ -710,11 +719,11 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
     playIdea: '放進幾顆彩色墊圈或迷你毛球，啟動馬達就能變身工地水泥攪拌機或迷你滾筒洗衣機！',
     cameraPos: [8.0, 5.2, 8.8],
     cameraTarget: [0.5, 2.2, 0],
-    effects: [{ type: 'mixer_tumble', origin: [1.05, 2.26, 0], axis: 'x' }],
+    effects: [{ type: 'mixer_tumble', origin: [1.05, 2.19, 0], axis: 'x' }],
     motionGroups: [
       {
         id: 'mixer_drum',
-        pivot: [0.85, 2.26, 0],
+        pivot: [0.85, 2.19, 0],
         type: 'spin',
         axis: 'x',
         speed: 2.6,
@@ -724,7 +733,7 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       {
         step: 1,
         title: '組裝工地底座與實木托架',
-        instruction: '在白色 4×4 底板左右兩側以卡榫鎖上五孔長木條，左側用灰色長螺絲與螺母鎖緊雙孔厚木塊機座。',
+        instruction: '在白色 4×4 底板左右兩側以卡榫鎖上五孔長木條，左側以黑色卡榫銷固定雙孔厚木塊機座。',
       },
       {
         step: 2,
@@ -738,8 +747,8 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       },
       {
         step: 4,
-        title: '用 12 根卡榫串聯滾筒鏤空肋桿',
-        instruction: '用黃色、黑色與綠色連桿搭配 12 根黑色卡榫銷把兩片輪框周邊六孔串聯起來，圍成堅固的旋轉圓柱攪拌籠！',
+        title: '用 8 根卡榫串聯滾筒鏤空肋桿',
+        instruction: '用黃色、黑色與綠色連桿搭配黑色卡榫銷把兩片輪框周邊六孔串聯起來，圍成堅固的旋轉圓柱攪拌籠！',
       },
       {
         step: 5,
@@ -748,22 +757,22 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       },
     ],
     parts: [
-      // Step 1: Cradle frame + base bolts, nuts & rail pegs
+      // Step 1: Cradle frame + vertical base pegs & rail clamps
       { id: 'mx_base', partType: 'base_plate', step: 1, pos: [0.25, 0.17, 0], explode: [0, -1.2, 0] },
       { id: 'mx_rail1', partType: 'wood_strip_5', step: 1, pos: [0.40, 0.74, 1.58], explode: [0, -0.5, 1.3] },
       { id: 'mx_rail2', partType: 'wood_strip_5', step: 1, pos: [0.40, 0.74, -1.58], explode: [0, -0.5, -1.3] },
       { id: 'mx_b1', partType: 'wood_block_2', step: 1, pos: [-1.55, 0.83, 0], rot: [0, Math.PI / 2, 0], explode: [-1.4, 0, 0] },
-      { id: 'mx_bolt_b', partType: 'bolt_grey', step: 1, pos: [-1.55, 0.83, 0.72], explode: [-1.4, -0.2, 1.6] },
-      { id: 'mx_nut_b', partType: 'hex_nut', step: 1, pos: [-1.55, 0.83, -1.08], explode: [-1.4, -0.2, -1.6] },
-      { id: 'mx_peg_r1', partType: 'connector_peg', step: 1, pos: [-1.55, 0.74, 1.38], explode: [-1.4, -0.5, 2.0] },
-      { id: 'mx_peg_r2', partType: 'connector_peg', step: 1, pos: [-1.55, 0.74, -1.38], explode: [-1.4, -0.5, -2.0] },
-      { id: 'mx_peg_r3', partType: 'connector_peg', step: 1, pos: [1.95, 0.42, 1.58], rot: [Math.PI / 2, 0, 0], explode: [1.4, -0.8, 1.8] },
-      { id: 'mx_peg_r4', partType: 'connector_peg', step: 1, pos: [1.95, 0.42, -1.58], rot: [Math.PI / 2, 0, 0], explode: [1.4, -0.8, -1.8] },
+      { id: 'mx_peg_b1', partType: 'connector_peg', step: 1, pos: [-1.55, 0.42, 0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 0.78], explode: [-1.4, -0.8, 0.6] },
+      { id: 'mx_peg_b2', partType: 'connector_peg', step: 1, pos: [-1.55, 0.42, -0.50], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 0.78], explode: [-1.4, -0.8, -0.6] },
+      { id: 'mx_peg_r1', partType: 'connector_peg', step: 1, pos: [-1.55, 0.74, 1.18], explode: [-1.4, -0.5, 2.0] },
+      { id: 'mx_peg_r2', partType: 'connector_peg', step: 1, pos: [-1.55, 0.74, -1.18], explode: [-1.4, -0.5, -2.0] },
+      { id: 'mx_peg_r3', partType: 'connector_peg', step: 1, pos: [1.95, 0.42, 1.58], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 0.78], explode: [1.4, -0.8, 1.8] },
+      { id: 'mx_peg_r4', partType: 'connector_peg', step: 1, pos: [1.95, 0.42, -1.58], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 0.78], explode: [1.4, -0.8, -1.8] },
 
-      // Step 2: Side-mounted motor + fork through-pegs
-      { id: 'mx_motor', partType: 'motor_unit', step: 2, pos: [-1.55, 2.26, 0.35], rot: [0, Math.PI / 2, 0], explode: [-1.8, 1.0, 0] },
-      { id: 'mx_peg_m1', partType: 'connector_peg', step: 2, pos: [-1.55, 1.76, 1.68], rot: [0, Math.PI / 2, 0], scale: [1, 1, 1.92], explode: [-2.2, 0.8, 1.6] },
-      { id: 'mx_peg_m2', partType: 'connector_peg', step: 2, pos: [-1.55, 1.76, -0.98], rot: [0, Math.PI / 2, 0], scale: [1, 1, 1.92], explode: [-2.2, 0.8, -1.2] },
+      // Step 2: Side-mounted motor seated flush on wood block + vertical locking pegs
+      { id: 'mx_motor', partType: 'motor_unit', step: 2, pos: [-1.55, 2.19, 0.35], rot: [0, Math.PI / 2, 0], explode: [-1.8, 1.0, 0] },
+      { id: 'mx_peg_m1', partType: 'connector_peg', step: 2, pos: [-1.55, 1.32, 0.50], rot: [Math.PI / 2, 0, 0], explode: [-2.2, 0.8, 1.2] },
+      { id: 'mx_peg_m2', partType: 'connector_peg', step: 2, pos: [-1.55, 1.32, -0.50], rot: [Math.PI / 2, 0, 0], explode: [-2.2, 0.8, -1.2] },
 
       // Step 3: Drum end-caps
       { id: 'mx_axle', partType: 'drive_axle', step: 3, pos: [-0.45, 0, 0], rot: [0, Math.PI / 2, 0], groupId: 'mixer_drum', explode: [0, 0.8, 0] },
@@ -771,7 +780,7 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       { id: 'mx_rim_l', partType: 'wheel_rim', step: 3, pos: [-0.98, 0, 0], rot: [0, Math.PI / 2, 0], groupId: 'mixer_drum', explode: [-0.5, 1.2, 0] },
       { id: 'mx_rim_r', partType: 'wheel_rim', step: 3, pos: [1.62, 0, 0], rot: [0, Math.PI / 2, 0], groupId: 'mixer_drum', explode: [1.5, 1.2, 0] },
 
-      // Step 4: Drum cage ribs + 12 visible rim-to-rib snap-pegs rotating with the cage!
+      // Step 4: Drum cage ribs + 8 visible rim-to-rib snap-pegs rotating with the cage!
       { id: 'mx_rib1', partType: 'yellow_strip_5', step: 4, pos: [0.32, 0.90, 0], rot: [Math.PI / 2, 0, 0], scale: [0.46, 1, 1], groupId: 'mixer_drum', explode: [0.2, 2.2, 0] },
       { id: 'mx_rib2', partType: 'yellow_strip_5', step: 4, pos: [0.32, -0.90, 0], rot: [Math.PI / 2, 0, 0], scale: [0.46, 1, 1], groupId: 'mixer_drum', explode: [0.2, -1.6, 0] },
       { id: 'mx_rib3', partType: 'black_link_3', step: 4, pos: [0.32, 0, 0.90], scale: [0.83, 1, 1], groupId: 'mixer_drum', explode: [0.2, 0, 2.2] },
@@ -787,12 +796,12 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       { id: 'mx_pg7', partType: 'connector_peg', step: 4, pos: [-0.98, 0, -0.56], rot: [0, Math.PI / 2, 0], groupId: 'mixer_drum', explode: [-1.0, 0, -1.5] },
       { id: 'mx_pg8', partType: 'connector_peg', step: 4, pos: [1.62, 0, -0.56], rot: [0, Math.PI / 2, 0], groupId: 'mixer_drum', explode: [2.0, 0, -1.5] },
 
-      // Step 5: Right bearing pillar + bolt, nut & caps
+      // Step 5: Right bearing pillar + bolt & caps
       { id: 'mx_cap1', partType: 'pink_cap', step: 5, pos: [2.06, 0, 0], rot: [0, Math.PI / 2, 0], groupId: 'mixer_drum', explode: [2.4, 0.5, 0] },
       { id: 'mx_lbr', partType: 'green_l_bracket', step: 5, pos: [3.22, 0.62, 0], rot: [0, Math.PI, 0], explode: [2.0, -0.2, 0] },
       { id: 'mx_post', partType: 'wood_strip_3', step: 5, pos: [3.62, 1.76, 0], rot: [0, Math.PI / 2, Math.PI / 2], explode: [2.2, 0.4, 0] },
       { id: 'mx_bolt_p', partType: 'bolt_short', step: 5, pos: [3.62, 0.92, 0], rot: [0, Math.PI / 2, 0], explode: [2.8, 0.2, 0] },
-      { id: 'mx_cap2', partType: 'green_cap', step: 5, pos: [4.08, 2.26, 0], rot: [0, Math.PI / 2, 0], explode: [2.8, 0.6, 0] },
+      { id: 'mx_cap2', partType: 'green_cap', step: 5, pos: [4.08, 2.19, 0], rot: [0, Math.PI / 2, 0], explode: [2.8, 0.6, 0] },
     ],
   },
 
@@ -813,14 +822,14 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
     motionGroups: [
       {
         id: 'bug_drive',
-        pivot: [-0.8, 1.35, 0],
+        pivot: [-0.80, 1.37, 0],
         type: 'wheelRoll',
         axis: 'z',
         speed: -3.5,
       },
       {
         id: 'bug_wing_l',
-        pivot: [0.85, 3.44, 1.15],
+        pivot: [0.85, 3.20, 0.74],
         type: 'oscillate',
         axis: 'y',
         speed: 5.0,
@@ -829,7 +838,7 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       },
       {
         id: 'bug_wing_r',
-        pivot: [0.85, 3.44, -1.15],
+        pivot: [0.85, 3.20, -0.74],
         type: 'oscillate',
         axis: 'y',
         speed: 5.0,
@@ -845,23 +854,23 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       },
       {
         step: 2,
-        title: '組裝甲蟲實木身體與固定螺絲',
-        instruction: '用兩根五孔長木條與雙孔厚木塊向車頭延伸，以灰色長螺絲與六角螺母鎖固前滑行輪與車身主骨。',
+        title: '組裝甲蟲實木身體、前叉與固定螺絲',
+        instruction: '在馬達夾縫插入黑色連桿立柱並鎖上兩根五孔長木條與厚木塊，前端加裝雙垂直前叉並以灰色長螺絲與螺母鎖固前滑行輪。',
       },
       {
         step: 3,
         title: '打造甲蟲頭胸與大眼睛',
-        instruction: '在車頭以黑色卡榫裝上兩塊斜角木塊塑造圓潤甲殼，正面扣上兩顆粉紅透明圓帽當成亮晶晶大眼睛！',
+        instruction: '在車頭前叉前端以黑色卡榫裝上兩塊斜角木塊塑造圓潤甲殼，正面扣上兩顆粉紅透明圓帽當成亮晶晶大眼睛！',
       },
       {
         step: 4,
         title: '裝上左右擺動甲蟲翅鞘與樞軸螺栓',
-        instruction: '在背甲兩側以黑色短螺絲鎖上綠色七孔長條與黃色五孔連桿作為開合翅膀與觸角，行進時會輕快搖擺！',
+        instruction: '在背甲兩側以黑色短螺絲鎖上綠色七孔長條與黃色五孔連桿作為開合翅膀與觸角，尖端扣上綠色圓帽即完成！',
       },
     ],
     parts: [
-      // Step 1: Rear motor drive
-      { id: 'bg_motor', partType: 'motor_unit', step: 1, pos: [-1.15, 1.35, 0], explode: [-1.0, 0.6, 0] },
+      // Step 1: Rear motor drive (tires seated exactly at y = 0.00)
+      { id: 'bg_motor', partType: 'motor_unit', step: 1, pos: [-1.15, 1.37, 0], explode: [-1.0, 0.6, 0] },
       { id: 'bg_axle', partType: 'drive_axle', step: 1, pos: [0, 0, 0], groupId: 'bug_drive', explode: [0, 0, 1.2] },
       { id: 'bg_hub1', partType: 'motor_hub', step: 1, pos: [0, 0, 0.98], groupId: 'bug_drive', explode: [0, 0, 1.6] },
       { id: 'bg_hub2', partType: 'motor_hub', step: 1, pos: [0, 0, -0.98], rot: [0, Math.PI, 0], groupId: 'bug_drive', explode: [0, 0, -1.6] },
@@ -870,35 +879,43 @@ export const CREATIVE_MODELS: BrioModelDef[] = [
       { id: 'bg_rim2', partType: 'wheel_rim', step: 1, pos: [0, 0, -1.50], groupId: 'bug_drive', explode: [0, 0, -2.2] },
       { id: 'bg_tire2', partType: 'rubber_tire', step: 1, pos: [0, 0, -1.50], groupId: 'bug_drive', explode: [0, 0, -2.6] },
 
-      // Step 2: Beetle chassis rails + motor fork pegs + front block bolt & glide wheel axle bolt
-      { id: 'bg_w1', partType: 'wood_strip_5', step: 2, pos: [0.35, 2.66, 0.98], explode: [0.4, 0.5, 1.2] },
-      { id: 'bg_w2', partType: 'wood_strip_5', step: 2, pos: [0.35, 2.66, -0.98], explode: [0.4, 0.5, -1.2] },
-      { id: 'bg_blk', partType: 'wood_block_2', step: 2, pos: [1.60, 1.98, 0], explode: [0.8, 0.4, 0] },
-      { id: 'bg_frim', partType: 'wheel_rim', step: 2, pos: [3.62, 0.96, 0], explode: [1.8, -0.4, 0] },
-      { id: 'bg_peg_m1', partType: 'connector_peg', step: 2, pos: [-2.48, 1.85, 0], scale: [1, 1, 1.92], explode: [-1.4, 0.6, 1.2] },
-      { id: 'bg_peg_m2', partType: 'connector_peg', step: 2, pos: [0.18, 1.85, 0], scale: [1, 1, 1.92], explode: [0.4, 0.6, 1.2] },
-      { id: 'bg_bolt_b', partType: 'bolt_grey', step: 2, pos: [1.60, 2.66, 0.85], scale: [1, 1, 1.55], explode: [0.8, 0.7, 2.0] },
-      { id: 'bg_nut_b', partType: 'hex_nut', step: 2, pos: [1.60, 2.66, -1.26], explode: [0.8, 0.7, -2.0] },
-      { id: 'bg_bolt_f', partType: 'bolt_grey', step: 2, pos: [3.62, 0.96, 0.16], explode: [2.0, -0.4, 1.2] },
-      { id: 'bg_nut_f', partType: 'hex_nut', step: 2, pos: [3.62, 0.96, -0.34], explode: [2.0, -0.4, -1.2] },
+      // Step 2: Vertical motor risers + wooden rails + front glide-wheel forks + clamping bolts & nuts
+      { id: 'bg_rise_b', partType: 'black_link_3', step: 2, pos: [-2.48, 2.15, 0], rot: [0, 0, Math.PI / 2], explode: [-1.6, 0.6, 0] },
+      { id: 'bg_rise_f', partType: 'black_link_3', step: 2, pos: [0.18, 2.15, 0], rot: [0, 0, Math.PI / 2], explode: [0.2, 0.6, 0] },
+      { id: 'bg_w1', partType: 'wood_strip_5', step: 2, pos: [0.24, 2.66, 0.74], explode: [0.4, 0.5, 1.2] },
+      { id: 'bg_w2', partType: 'wood_strip_5', step: 2, pos: [0.24, 2.66, -0.74], explode: [0.4, 0.5, -1.2] },
+      { id: 'bg_blk', partType: 'wood_block_2', step: 2, pos: [1.38, 2.48, 0], explode: [0.8, 0.4, 0] },
+      { id: 'bg_fork1', partType: 'black_link_3', step: 2, pos: [2.66, 1.98, 0.38], rot: [0, 0, Math.PI / 2], explode: [1.6, 0, 1.0] },
+      { id: 'bg_fork2', partType: 'black_link_3', step: 2, pos: [2.66, 1.98, -0.38], rot: [0, 0, Math.PI / 2], explode: [1.6, 0, -1.0] },
+      { id: 'bg_frim', partType: 'wheel_rim', step: 2, pos: [2.66, 1.00, 0], explode: [1.8, -0.4, 0] },
+      { id: 'bg_peg_m1', partType: 'connector_peg', step: 2, pos: [-2.48, 1.87, 0], scale: [1, 1, 1.92], explode: [-1.6, 0.6, 1.2] },
+      { id: 'bg_peg_m2', partType: 'connector_peg', step: 2, pos: [0.18, 1.87, 0], scale: [1, 1, 1.92], explode: [0.2, 0.6, 1.2] },
+      { id: 'bg_peg_rm1', partType: 'connector_peg', step: 2, pos: [-2.12, 2.66, 0], scale: [1, 1, 1.92], explode: [-1.4, 1.0, 1.5] },
+      { id: 'bg_peg_rm2', partType: 'connector_peg', step: 2, pos: [0.18, 2.66, 0], scale: [1, 1, 1.92], explode: [0.2, 1.0, 1.5] },
+      { id: 'bg_bolt_b', partType: 'bolt_grey', step: 2, pos: [1.38, 2.66, 0.72], scale: [1, 1, 1.40], explode: [0.8, 0.7, 2.0] },
+      { id: 'bg_nut_b', partType: 'hex_nut', step: 2, pos: [1.38, 2.66, -1.06], explode: [0.8, 0.7, -2.0] },
+      { id: 'bg_peg_f1', partType: 'connector_peg', step: 2, pos: [2.52, 2.66, 0.56], scale: [1, 1, 0.90], explode: [1.6, 0.6, 1.5] },
+      { id: 'bg_peg_f2', partType: 'connector_peg', step: 2, pos: [2.52, 2.66, -0.56], scale: [1, 1, 0.90], explode: [1.6, 0.6, -1.5] },
+      { id: 'bg_bolt_f', partType: 'bolt_grey', step: 2, pos: [2.66, 1.00, 0.36], scale: [1, 1, 1.15], explode: [2.0, -0.4, 1.2] },
+      { id: 'bg_nut_f', partType: 'hex_nut', step: 2, pos: [2.66, 1.00, -0.64], explode: [2.0, -0.4, -1.2] },
 
-      // Step 3: Head shell wedges + pegs + glowing pink eyes
-      { id: 'bg_wdg1', partType: 'wood_wedge', step: 3, pos: [3.35, 2.66, 0.49], explode: [1.5, 0.8, 0.6] },
-      { id: 'bg_wdg2', partType: 'wood_wedge', step: 3, pos: [3.35, 2.66, -0.49], explode: [1.5, 0.8, -0.6] },
-      { id: 'bg_peg_h1', partType: 'connector_peg', step: 3, pos: [2.85, 2.66, 0.98], explode: [1.5, 0.8, 1.6] },
-      { id: 'bg_peg_h2', partType: 'connector_peg', step: 3, pos: [2.85, 2.66, -0.98], explode: [1.5, 0.8, -1.6] },
-      { id: 'bg_eye1', partType: 'pink_cap', step: 3, pos: [4.14, 2.66, 0.49], rot: [0, Math.PI / 2, 0], explode: [2.4, 1.0, 0.7] },
-      { id: 'bg_eye2', partType: 'pink_cap', step: 3, pos: [4.14, 2.66, -0.49], rot: [0, Math.PI / 2, 0], explode: [2.4, 1.0, -0.7] },
+      // Step 3: Head shell wedges mounted flush against front forks + pegs + glowing pink eyes
+      { id: 'bg_wdg1', partType: 'wood_wedge', step: 3, pos: [3.46, 2.66, 0.49], explode: [1.5, 0.8, 0.6] },
+      { id: 'bg_wdg2', partType: 'wood_wedge', step: 3, pos: [3.46, 2.66, -0.49], explode: [1.5, 0.8, -0.6] },
+      { id: 'bg_peg_h1', partType: 'connector_peg', step: 3, pos: [2.94, 2.66, 0.44], rot: [0, Math.PI / 2, 0], explode: [1.8, 0.8, 1.2] },
+      { id: 'bg_peg_h2', partType: 'connector_peg', step: 3, pos: [2.94, 2.66, -0.44], rot: [0, Math.PI / 2, 0], explode: [1.8, 0.8, -1.2] },
+      { id: 'bg_eye1', partType: 'pink_cap', step: 3, pos: [4.20, 2.66, 0.49], rot: [0, Math.PI / 2, 0], explode: [2.4, 1.0, 0.7] },
+      { id: 'bg_eye2', partType: 'pink_cap', step: 3, pos: [4.20, 2.66, -0.49], rot: [0, Math.PI / 2, 0], explode: [2.4, 1.0, -0.7] },
 
-      // Step 4: Animated flat elytra wings & antennae + visible top pivot short bolts!
-      { id: 'bg_wing1', partType: 'green_strip_7', step: 4, pos: [-2.15, 0.0, 1.05], rot: [Math.PI / 2, 0, -0.18], groupId: 'bug_wing_l', explode: [-0.5, 1.4, 1.6] },
-      { id: 'bg_wing2', partType: 'green_strip_7', step: 4, pos: [-2.15, 0.0, -1.05], rot: [Math.PI / 2, 0, 0.18], groupId: 'bug_wing_r', explode: [-0.5, 1.4, -1.6] },
-      { id: 'bg_ant1', partType: 'yellow_strip_5', step: 4, pos: [1.65, 0.34, 0.78], rot: [Math.PI / 2, 0, 0.18], groupId: 'bug_wing_l', explode: [1.8, 1.6, 1.2] },
-      { id: 'bg_ant2', partType: 'yellow_strip_5', step: 4, pos: [1.65, 0.34, -0.78], rot: [Math.PI / 2, 0, -0.18], groupId: 'bug_wing_r', explode: [1.8, 1.6, -1.2] },
-      { id: 'bg_bsh_l', partType: 'bolt_short', step: 4, pos: [0.0, 0.48, 0.46], rot: [-Math.PI / 2, 0, 0], groupId: 'bug_wing_l', explode: [0.5, 2.0, 1.6] },
-      { id: 'bg_bsh_r', partType: 'bolt_short', step: 4, pos: [0.0, 0.48, -0.46], rot: [-Math.PI / 2, 0, 0], groupId: 'bug_wing_r', explode: [0.5, 2.0, -1.6] },
-      { id: 'bg_cap1', partType: 'green_cap', step: 4, pos: [3.65, 0.74, 1.22], rot: [-Math.PI / 2, 0, 0], groupId: 'bug_wing_l', explode: [2.5, 2.0, 1.8] },
-      { id: 'bg_cap2', partType: 'green_cap', step: 4, pos: [3.65, 0.74, -1.22], rot: [-Math.PI / 2, 0, 0], groupId: 'bug_wing_r', explode: [2.5, 2.0, -1.8] },
+      // Step 4: Animated flat elytra wings & antennae seated flush on chassis rails + pivot short bolts & tip caps
+      { id: 'bg_wing1', partType: 'green_strip_7', step: 4, pos: [-2.45, 0.0, 0.48], rot: [Math.PI / 2, 0, -0.20], groupId: 'bug_wing_l', explode: [-0.5, 1.4, 1.6] },
+      { id: 'bg_wing2', partType: 'green_strip_7', step: 4, pos: [-2.45, 0.0, -0.48], rot: [Math.PI / 2, 0, 0.20], groupId: 'bug_wing_r', explode: [-0.5, 1.4, -1.6] },
+      { id: 'bg_ant1', partType: 'yellow_strip_5', step: 4, pos: [1.45, 0.30, 0.24], rot: [Math.PI / 2, 0, 0.18], groupId: 'bug_wing_l', explode: [1.8, 1.6, 1.2] },
+      { id: 'bg_ant2', partType: 'yellow_strip_5', step: 4, pos: [1.45, 0.30, -0.24], rot: [Math.PI / 2, 0, -0.18], groupId: 'bug_wing_r', explode: [1.8, 1.6, -1.2] },
+      { id: 'bg_bsh_l', partType: 'bolt_short', step: 4, pos: [0.0, 0.44, 0.0], rot: [-Math.PI / 2, 0, 0], groupId: 'bug_wing_l', explode: [0.5, 2.0, 1.6] },
+      { id: 'bg_bsh_r', partType: 'bolt_short', step: 4, pos: [0.0, 0.44, 0.0], rot: [-Math.PI / 2, 0, 0], groupId: 'bug_wing_r', explode: [0.5, 2.0, -1.6] },
+      { id: 'bg_cap1', partType: 'green_cap', step: 4, pos: [3.42, 0.62, 0.60], rot: [-Math.PI / 2, 0, 0], groupId: 'bug_wing_l', explode: [2.5, 2.0, 1.8] },
+      { id: 'bg_cap2', partType: 'green_cap', step: 4, pos: [3.42, 0.62, -0.60], rot: [-Math.PI / 2, 0, 0], groupId: 'bug_wing_r', explode: [2.5, 2.0, -1.8] },
     ],
   },
 ];
