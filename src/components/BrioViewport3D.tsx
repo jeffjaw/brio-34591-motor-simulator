@@ -1,10 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { BrioModelDef, MotorDirection } from '../types/brio';
 import { createPartMesh } from '../engine/partGeometries';
-import { getBrioMaterials } from '../engine/materials';
+import { getBrioMaterials, getOakTableTexture } from '../engine/materials';
 import { soundEngine } from '../engine/sound';
+
+export type LightingPreset = 'woodtable' | 'studio' | 'gallery';
 
 interface BrioViewport3DProps {
   model: BrioModelDef;
@@ -15,7 +18,14 @@ interface BrioViewport3DProps {
   motorSpeed: number;
   exploded: boolean;
   autoOrbit: boolean;
+  lightingPreset: LightingPreset;
   resetSignal: number;
+}
+
+interface ClonedMatEntry {
+  mat: THREE.MeshStandardMaterial;
+  origTransparent: boolean;
+  origOpacity: number;
 }
 
 interface PartHandle {
@@ -23,7 +33,25 @@ interface PartHandle {
   obj: THREE.Object3D;
   basePos: THREE.Vector3;
   explodeVec: THREE.Vector3;
-  materials: THREE.MeshStandardMaterial[];
+  materials: ClonedMatEntry[];
+}
+
+/** Creates a soft radial ambient occlusion contact shadow texture under the toy */
+function createContactShadowTexture(): THREE.CanvasTexture {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  const grad = ctx.createRadialGradient(size / 2, size / 2, 10, size / 2, size / 2, size / 2);
+  grad.addColorStop(0, 'rgba(35, 22, 10, 0.34)');
+  grad.addColorStop(0.45, 'rgba(35, 22, 10, 0.14)');
+  grad.addColorStop(0.78, 'rgba(35, 22, 10, 0.03)');
+  grad.addColorStop(1, 'rgba(35, 22, 10, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(canvas);
+  return tex;
 }
 
 export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
@@ -35,11 +63,11 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
   motorSpeed,
   exploded,
   autoOrbit,
+  lightingPreset,
   resetSignal,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  // Live animation refs to avoid recreating WebGL scene on UI control changes
   const stateRef = useRef({
     activeStep,
     showAllSteps,
@@ -48,6 +76,7 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
     motorSpeed,
     exploded,
     autoOrbit,
+    lightingPreset,
     stepFlyProgress: 1,
     prevStep: activeStep,
   });
@@ -65,10 +94,124 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
     s.motorSpeed = motorSpeed;
     s.exploded = exploded;
     s.autoOrbit = autoOrbit;
-  }, [activeStep, showAllSteps, showGhostFuture, motorDir, motorSpeed, exploded, autoOrbit]);
+    s.lightingPreset = lightingPreset;
+  }, [
+    activeStep,
+    showAllSteps,
+    showGhostFuture,
+    motorDir,
+    motorSpeed,
+    exploded,
+    autoOrbit,
+    lightingPreset,
+  ]);
 
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
+
+  // Scene refs for live lighting preset switching without rebuilding meshes
+  const lightingRefs = useRef<{
+    scene?: THREE.Scene;
+    renderer?: THREE.WebGLRenderer;
+    hemi?: THREE.HemisphereLight;
+    keyLight?: THREE.DirectionalLight;
+    fillLight?: THREE.DirectionalLight;
+    rimLight?: THREE.DirectionalLight;
+    floor?: THREE.Mesh;
+    ringsGroup?: THREE.Group;
+  }>({});
+
+  // Apply lighting preset dynamically
+  useEffect(() => {
+    const { scene, renderer, hemi, keyLight, fillLight, rimLight, floor, ringsGroup } =
+      lightingRefs.current;
+    if (!scene || !renderer || !hemi || !keyLight || !fillLight || !rimLight || !floor) return;
+
+    const floorMat = floor.material as THREE.MeshPhysicalMaterial;
+
+    if (lightingPreset === 'woodtable') {
+      scene.background = new THREE.Color('#EFE8DA');
+      scene.fog = new THREE.Fog('#EFE8DA', 22, 46);
+      renderer.toneMappingExposure = 1.06;
+      scene.environmentIntensity = 0.88;
+
+      hemi.color.set('#FFFDF6');
+      hemi.groundColor.set('#C9A87E');
+      hemi.intensity = 0.72;
+
+      keyLight.color.set('#FFF6E6');
+      keyLight.intensity = 1.85;
+      keyLight.position.set(9.5, 14.5, 11);
+
+      fillLight.color.set('#D7EAFE');
+      fillLight.intensity = 0.52;
+
+      rimLight.color.set('#FFE6C4');
+      rimLight.intensity = 0.82;
+
+      floorMat.map = getOakTableTexture();
+      floorMat.color.set('#F2DEC3');
+      floorMat.roughness = 0.68;
+      floorMat.clearcoat = 0.16;
+      floorMat.clearcoatRoughness = 0.45;
+      floorMat.needsUpdate = true;
+      if (ringsGroup) ringsGroup.visible = false;
+    } else if (lightingPreset === 'studio') {
+      scene.background = new THREE.Color('#F3EFE6');
+      scene.fog = new THREE.Fog('#F3EFE6', 24, 50);
+      renderer.toneMappingExposure = 1.08;
+      scene.environmentIntensity = 0.95;
+
+      hemi.color.set('#FFFFFF');
+      hemi.groundColor.set('#DDD2C0');
+      hemi.intensity = 0.85;
+
+      keyLight.color.set('#FFF9F0');
+      keyLight.intensity = 1.65;
+      keyLight.position.set(10, 16, 12);
+
+      fillLight.color.set('#D6ECFF');
+      fillLight.intensity = 0.6;
+
+      rimLight.color.set('#E0F0FF');
+      rimLight.intensity = 0.72;
+
+      floorMat.map = null;
+      floorMat.color.set('#EAE3D4');
+      floorMat.roughness = 0.86;
+      floorMat.clearcoat = 0.05;
+      floorMat.needsUpdate = true;
+      if (ringsGroup) ringsGroup.visible = true;
+    } else {
+      // Warm museum gallery spotlight
+      scene.background = new THREE.Color('#20242A');
+      scene.fog = new THREE.Fog('#20242A', 22, 46);
+      renderer.toneMappingExposure = 1.15;
+      scene.environmentIntensity = 0.72;
+
+      hemi.color.set('#DCE8FA');
+      hemi.groundColor.set('#2E2620');
+      hemi.intensity = 0.45;
+
+      keyLight.color.set('#FFEBD2');
+      keyLight.intensity = 2.35;
+      keyLight.position.set(8, 15, 10);
+
+      fillLight.color.set('#8BBCEB');
+      fillLight.intensity = 0.55;
+
+      rimLight.color.set('#FFD49E');
+      rimLight.intensity = 1.25;
+
+      floorMat.map = null;
+      floorMat.color.set('#2B3038');
+      floorMat.roughness = 0.48;
+      floorMat.clearcoat = 0.25;
+      floorMat.clearcoatRoughness = 0.35;
+      floorMat.needsUpdate = true;
+      if (ringsGroup) ringsGroup.visible = true;
+    }
+  }, [lightingPreset]);
 
   // Camera reset trigger
   useEffect(() => {
@@ -86,83 +229,149 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
     const width = container.clientWidth || 360;
     const height = container.clientHeight || 360;
 
-    // Scene & warm Scandinavian studio backdrop
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#F3EFE6');
-    scene.fog = new THREE.Fog('#F3EFE6', 24, 52);
 
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     camera.position.set(...model.cameraPos);
     cameraRef.current = camera;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance',
+    });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.06;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
+    // Studio HDRI softbox reflections via PMREMGenerator + RoomEnvironment
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    const envRT = pmrem.fromScene(roomEnv, 0.04);
+    scene.environment = envRT.texture;
+    scene.environmentIntensity = 0.88;
+    roomEnv.dispose();
+    pmrem.dispose();
+
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
-    controls.minDistance = 4.2;
+    controls.dampingFactor = 0.065;
+    controls.minDistance = 4.0;
     controls.maxDistance = 24;
     controls.maxPolarAngle = Math.PI / 2 - 0.03;
     controls.target.set(...model.cameraTarget);
     controls.update();
     controlsRef.current = controls;
 
-    // Warm studio 3-point lighting
-    const hemi = new THREE.HemisphereLight('#FFFDF8', '#D8CCB8', 0.95);
+    // Studio 3-point + hemisphere lighting rig
+    const hemi = new THREE.HemisphereLight('#FFFDF6', '#C9A87E', 0.72);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight('#FFF7EA', 1.45);
-    keyLight.position.set(10, 16, 12);
+    const keyLight = new THREE.DirectionalLight('#FFF6E6', 1.85);
+    keyLight.position.set(9.5, 14.5, 11);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 1024;
-    keyLight.shadow.mapSize.height = 1024;
+    keyLight.shadow.mapSize.width = 2048;
+    keyLight.shadow.mapSize.height = 2048;
     keyLight.shadow.camera.near = 2;
-    keyLight.shadow.camera.far = 38;
-    const d = 10;
+    keyLight.shadow.camera.far = 36;
+    const d = 8.5;
     keyLight.shadow.camera.left = -d;
     keyLight.shadow.camera.right = d;
     keyLight.shadow.camera.top = d;
     keyLight.shadow.camera.bottom = -d;
-    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.bias = -0.0003;
+    keyLight.shadow.normalBias = 0.028;
+    keyLight.shadow.radius = 3.2;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight('#D6EBFF', 0.55);
-    rimLight.position.set(-10, 8, -10);
+    const fillLight = new THREE.DirectionalLight('#D7EAFE', 0.52);
+    fillLight.position.set(-10, 9, 6);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight('#FFE6C4', 0.82);
+    rimLight.position.set(-8, 10, -11);
     scene.add(rimLight);
 
-    // Drafting mat workbench floor
-    const floorGeo = new THREE.CircleGeometry(18, 64);
+    // Tabletop surface
+    const floorGeo = new THREE.CircleGeometry(22, 72);
     floorGeo.rotateX(-Math.PI / 2);
-    const floorMat = new THREE.MeshStandardMaterial({
-      color: '#EAE3D4',
-      roughness: 0.92,
+    const floorMat = new THREE.MeshPhysicalMaterial({
+      color: '#F2DEC3',
+      roughness: 0.68,
       metalness: 0.0,
+      clearcoat: 0.16,
+      clearcoatRoughness: 0.45,
     });
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.receiveShadow = true;
     scene.add(floor);
 
-    // Subtle concentric workbench reference rings
+    // Subtle soft ambient occlusion contact shadow grounding the model
+    const aoTex = createContactShadowTexture();
+    const aoPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(8.5, 8.5).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({
+        map: aoTex,
+        transparent: true,
+        depthWrite: false,
+        opacity: 0.82,
+      })
+    );
+    aoPlane.position.y = 0.006;
+    scene.add(aoPlane);
+
+    // Drafting rings (visible in studio / gallery modes)
+    const ringsGroup = new THREE.Group();
     const ringMat = new THREE.MeshBasicMaterial({
-      color: '#D5CBB8',
+      color: '#B8AE9A',
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.36,
       side: THREE.DoubleSide,
     });
-    for (const radius of [3.5, 6.5, 9.5]) {
-      const rGeo = new THREE.RingGeometry(radius - 0.03, radius + 0.03, 64);
+    for (const radius of [3.6, 6.6, 9.6]) {
+      const rGeo = new THREE.RingGeometry(radius - 0.024, radius + 0.024, 72);
       rGeo.rotateX(-Math.PI / 2);
       const rMesh = new THREE.Mesh(rGeo, ringMat);
-      rMesh.position.y = 0.008;
-      scene.add(rMesh);
+      rMesh.position.y = 0.01;
+      ringsGroup.add(rMesh);
+    }
+    scene.add(ringsGroup);
+
+    lightingRefs.current = {
+      scene,
+      renderer,
+      hemi,
+      keyLight,
+      fillLight,
+      rimLight,
+      floor,
+      ringsGroup,
+    };
+
+    // Apply initial lighting preset immediately
+    const initialPreset = stateRef.current.lightingPreset;
+    if (initialPreset === 'woodtable') {
+      scene.background = new THREE.Color('#EFE8DA');
+      scene.fog = new THREE.Fog('#EFE8DA', 22, 46);
+      floorMat.map = getOakTableTexture();
+      ringsGroup.visible = false;
+    } else if (initialPreset === 'studio') {
+      scene.background = new THREE.Color('#F3EFE6');
+      scene.fog = new THREE.Fog('#F3EFE6', 24, 50);
+      floorMat.color.set('#EAE3D4');
+      floorMat.roughness = 0.86;
+      ringsGroup.visible = true;
+    } else {
+      scene.background = new THREE.Color('#20242A');
+      scene.fog = new THREE.Fog('#20242A', 22, 46);
+      floorMat.color.set('#2B3038');
+      floorMat.roughness = 0.48;
+      ringsGroup.visible = true;
     }
 
     // Build model hierarchy
@@ -172,13 +381,11 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
     const groupMap = new Map<string, THREE.Group>();
     const groupDefs = new Map(model.motionGroups.map((g) => [g.id, g]));
 
-    // Pass 1: create groups
     for (const gDef of model.motionGroups) {
       const g = new THREE.Group();
       g.position.set(...gDef.pivot);
       groupMap.set(gDef.id, g);
     }
-    // Pass 2: attach to parent or root
     for (const gDef of model.motionGroups) {
       const g = groupMap.get(gDef.id)!;
       if (gDef.parentId && groupMap.has(gDef.parentId)) {
@@ -190,7 +397,7 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
 
     // Create parts
     const partHandles: PartHandle[] = [];
-    let motorButtons: { rev?: THREE.Mesh; stop?: THREE.Mesh; fwd?: THREE.Mesh } = {};
+    const motorButtons: { rev?: THREE.Mesh; stop?: THREE.Mesh; fwd?: THREE.Mesh } = {};
     const sharedMats = getBrioMaterials();
 
     for (const p of model.parts) {
@@ -199,8 +406,7 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
       if (p.rot) meshObj.rotation.set(...p.rot);
       if (p.scale) meshObj.scale.set(...p.scale);
 
-      // Clone materials per part so step highlight & ghosting don't bleed across instances
-      const clonedMats: THREE.MeshStandardMaterial[] = [];
+      const clonedMats: ClonedMatEntry[] = [];
       meshObj.traverse((child) => {
         if ((child as THREE.Mesh).isMesh) {
           const m = child as THREE.Mesh;
@@ -212,7 +418,11 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
           if (m.material && !Array.isArray(m.material)) {
             const cloned = m.material.clone() as THREE.MeshStandardMaterial;
             m.material = cloned;
-            clonedMats.push(cloned);
+            clonedMats.push({
+              mat: cloned,
+              origTransparent: cloned.transparent,
+              origOpacity: cloned.opacity,
+            });
           }
         }
       });
@@ -236,11 +446,15 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
       if (eff.type === 'road_scroll') {
         const trackGroup = new THREE.Group();
         const stripes: THREE.Mesh[] = [];
-        const stripeGeo = new THREE.BoxGeometry(0.9, 0.02, 0.24);
-        const stripeMat = new THREE.MeshBasicMaterial({ color: '#C2B49A', transparent: true, opacity: 0.7 });
+        const stripeGeo = new THREE.BoxGeometry(0.95, 0.02, 0.22);
+        const stripeMat = new THREE.MeshBasicMaterial({
+          color: '#A99272',
+          transparent: true,
+          opacity: 0.45,
+        });
         for (let i = -5; i <= 5; i++) {
           const s = new THREE.Mesh(stripeGeo, stripeMat);
-          s.position.set(i * 1.8, 0.015, 0);
+          s.position.set(i * 1.8, 0.014, 0);
           trackGroup.add(s);
           stripes.push(s);
         }
@@ -261,11 +475,11 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
         const airGroup = new THREE.Group();
         airGroup.position.set(...eff.origin);
         const streaks: Array<{ mesh: THREE.Mesh; offset: number; y: number; x: number }> = [];
-        const sGeo = new THREE.CylinderGeometry(0.035, 0.035, 1.3, 8).rotateX(Math.PI / 2);
+        const sGeo = new THREE.CylinderGeometry(0.032, 0.032, 1.35, 10).rotateX(Math.PI / 2);
         const sMat = new THREE.MeshBasicMaterial({
           color: eff.color || '#38BDF8',
           transparent: true,
-          opacity: 0.45,
+          opacity: 0.42,
         });
         for (let i = 0; i < 8; i++) {
           const m = new THREE.Mesh(sGeo, sMat.clone());
@@ -286,7 +500,7 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
             const t = (flowTime + st.offset) % 3.6;
             st.mesh.position.set(st.x, st.y, dir >= 0 ? t : 3.6 - t);
             const mat = st.mesh.material as THREE.MeshBasicMaterial;
-            mat.opacity = Math.sin((t / 3.6) * Math.PI) * 0.55;
+            mat.opacity = Math.sin((t / 3.6) * Math.PI) * 0.5;
           }
         });
       }
@@ -296,14 +510,14 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
         waveGroup.position.set(...eff.origin);
         const rings: THREE.Mesh[] = [];
         for (let i = 0; i < 3; i++) {
-          const g = new THREE.RingGeometry(0.55, 0.68, 36);
+          const g = new THREE.RingGeometry(0.55, 0.66, 40);
           g.rotateX(-Math.PI / 2);
           const m = new THREE.Mesh(
             g,
             new THREE.MeshBasicMaterial({
               color: eff.color || '#10B981',
               transparent: true,
-              opacity: 0.5,
+              opacity: 0.48,
               side: THREE.DoubleSide,
             })
           );
@@ -320,7 +534,7 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
             const p = (wt + idx / 3) % 1;
             const sc = 1 + p * 5.2;
             r.scale.set(sc, sc, sc);
-            (r.material as THREE.MeshBasicMaterial).opacity = (1 - p) * 0.48;
+            (r.material as THREE.MeshBasicMaterial).opacity = (1 - p) * 0.46;
           });
         });
       }
@@ -329,13 +543,18 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
         const beatGroup = new THREE.Group();
         beatGroup.position.set(...eff.origin);
         const leftRing = new THREE.Mesh(
-          new THREE.RingGeometry(0.32, 0.44, 24).rotateX(-Math.PI / 2),
-          new THREE.MeshBasicMaterial({ color: '#F59E0B', transparent: true, opacity: 0, side: THREE.DoubleSide })
+          new THREE.RingGeometry(0.32, 0.44, 28).rotateX(-Math.PI / 2),
+          new THREE.MeshBasicMaterial({
+            color: '#F59E0B',
+            transparent: true,
+            opacity: 0,
+            side: THREE.DoubleSide,
+          })
         );
-        leftRing.position.set(0, 0.12, 0.72);
+        leftRing.position.set(0, 0.14, 0.72);
         const rightRing = leftRing.clone();
         rightRing.material = (leftRing.material as THREE.MeshBasicMaterial).clone();
-        rightRing.position.set(0, 0.12, -0.72);
+        rightRing.position.set(0, 0.14, -0.72);
         beatGroup.add(leftRing, rightRing);
         scene.add(beatGroup);
 
@@ -355,7 +574,7 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
           const idleRing = isLeft ? rightRing : leftRing;
           const sc = 0.8 + frac * 1.8;
           activeRing.scale.set(sc, sc, sc);
-          (activeRing.material as THREE.MeshBasicMaterial).opacity = (1 - frac) * 0.7;
+          (activeRing.material as THREE.MeshBasicMaterial).opacity = (1 - frac) * 0.72;
           (idleRing.material as THREE.MeshBasicMaterial).opacity = 0;
         });
       }
@@ -363,13 +582,19 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
       if (eff.type === 'mixer_tumble') {
         const tumbleGroup = new THREE.Group();
         tumbleGroup.position.set(...eff.origin);
-        const colors = ['#EE4689', '#F5C418', '#2478B8', '#43AA4F'];
+        const ringMats = [
+          sharedMats.ringPink,
+          sharedMats.ringYellow,
+          sharedMats.ringBlue,
+          sharedMats.greenPlastic,
+        ];
         const pieces: Array<{ mesh: THREE.Mesh; seed: number }> = [];
         for (let i = 0; i < 6; i++) {
           const m = new THREE.Mesh(
-            new THREE.TorusGeometry(0.19, 0.075, 10, 18),
-            new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.35 })
+            new THREE.TorusGeometry(0.19, 0.075, 14, 24),
+            ringMats[i % ringMats.length]
           );
+          m.castShadow = true;
           tumbleGroup.add(m);
           pieces.push({ mesh: m, seed: i * 1.15 });
         }
@@ -391,7 +616,7 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
 
     // Animation loop
     let animFrame = 0;
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
     let motorPhase = 0;
     let explodeLerp = 0;
 
@@ -400,24 +625,21 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
       const dt = Math.min(clock.getDelta(), 0.05);
       const st = stateRef.current;
 
-      // Smooth explode view transition
       const targetExplode = st.exploded ? 1 : 0;
       explodeLerp += (targetExplode - explodeLerp) * Math.min(1, dt * 8);
 
-      // Step fly-in decay
       if (st.stepFlyProgress > 0) {
         st.stepFlyProgress = Math.max(0, st.stepFlyProgress - dt * 2.4);
       }
       const flyEase = Math.pow(st.stepFlyProgress, 3);
 
-      // Update motor sound & phase
       const motorActive = st.motorDir !== 0 && !st.exploded;
       soundEngine.updateMotor(motorActive, st.motorSpeed);
       if (motorActive) {
         motorPhase += dt * st.motorDir * st.motorSpeed;
       }
 
-      // Update 3D motor top buttons visual highlight
+      // Depress & glow active button on top of the 3D BRIO motor unit
       if (motorButtons.rev && motorButtons.stop && motorButtons.fwd) {
         motorButtons.rev.material =
           st.motorDir === -1 ? sharedMats.motorButtonActive : sharedMats.motorButtonWhite;
@@ -425,12 +647,12 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
           st.motorDir === 0 ? sharedMats.motorButtonActive : sharedMats.motorButtonWhite;
         motorButtons.fwd.material =
           st.motorDir === 1 ? sharedMats.motorButtonActive : sharedMats.motorButtonWhite;
-        motorButtons.rev.position.y = st.motorDir === -1 ? 0.87 : 0.93;
-        motorButtons.stop.position.y = st.motorDir === 0 ? 0.87 : 0.92;
-        motorButtons.fwd.position.y = st.motorDir === 1 ? 0.87 : 0.93;
+        motorButtons.rev.position.y = st.motorDir === -1 ? 0.92 : 0.98;
+        motorButtons.stop.position.y = st.motorDir === 0 ? 0.92 : 0.97;
+        motorButtons.fwd.position.y = st.motorDir === 1 ? 0.92 : 0.98;
       }
 
-      // Update kinematic motion groups
+      // Drive kinematic motion groups
       for (const [id, grp] of groupMap.entries()) {
         const def = groupDefs.get(id);
         if (!def) continue;
@@ -450,8 +672,8 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
         }
       }
 
-      // Update parts visibility, highlight & explode interpolation
-      const pulse = (Math.sin(performance.now() * 0.006) * 0.5 + 0.5) * 0.28;
+      // Update parts visibility, step glow & explode interpolation
+      const pulse = (Math.sin(performance.now() * 0.006) * 0.5 + 0.5) * 0.25;
       for (const h of partHandles) {
         const isCurrent = !st.showAllSteps && h.step === st.activeStep;
         const isFuture = !st.showAllSteps && h.step > st.activeStep;
@@ -462,42 +684,34 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
         }
         h.obj.visible = true;
 
-        // Compute exploded + fly-in position
         const offsetScale = explodeLerp * 1.05 + (isCurrent ? flyEase * 1.45 : 0);
-        h.obj.position
-          .copy(h.basePos)
-          .addScaledVector(h.explodeVec, offsetScale);
+        h.obj.position.copy(h.basePos).addScaledVector(h.explodeVec, offsetScale);
 
-        // Apply material highlight or ghost opacity
-        for (const mat of h.materials) {
+        for (const entry of h.materials) {
+          const { mat, origTransparent, origOpacity } = entry;
           if (isFuture) {
             mat.transparent = true;
-            mat.opacity = 0.16;
+            mat.opacity = 0.14;
             mat.emissive.setHex(0x000000);
             mat.emissiveIntensity = 0;
           } else if (isCurrent) {
-            // Preserve translucent caps natural opacity
-            const isCap = mat.type === 'MeshPhysicalMaterial';
-            mat.transparent = isCap;
-            mat.opacity = isCap ? 0.9 : 1.0;
+            mat.transparent = origTransparent;
+            mat.opacity = origOpacity;
             mat.emissive.setHex(0xd97706);
             mat.emissiveIntensity = 0.12 + pulse;
           } else {
-            const isCap = mat.type === 'MeshPhysicalMaterial';
-            mat.transparent = isCap;
-            mat.opacity = isCap ? 0.86 : 1.0;
+            mat.transparent = origTransparent;
+            mat.opacity = origOpacity;
             mat.emissive.setHex(0x000000);
             mat.emissiveIntensity = 0;
           }
         }
       }
 
-      // Update visual effects
       for (const upd of effectUpdaters) {
         upd(motorPhase, dt, motorActive, st.motorDir);
       }
 
-      // Auto orbit
       controls.autoRotate = st.autoOrbit;
       controls.autoRotateSpeed = 1.4;
       controls.update();
@@ -507,7 +721,6 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
 
     animate();
 
-    // Responsive resize observer
     const ro = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const w = Math.max(100, entry.contentRect.width);
@@ -523,10 +736,18 @@ export const BrioViewport3D: React.FC<BrioViewport3DProps> = ({
       cancelAnimationFrame(animFrame);
       ro.disconnect();
       controls.dispose();
+      envRT.dispose();
+      aoTex.dispose();
       renderer.dispose();
       soundEngine.stopMotor();
     };
   }, [model]);
 
-  return <div ref={containerRef} className="viewport-canvas-host" aria-label={`${model.name} 3D 互動模擬視窗`} />;
+  return (
+    <div
+      ref={containerRef}
+      className="viewport-canvas-host"
+      aria-label={`${model.name} 3D 互動模擬視窗`}
+    />
+  );
 };

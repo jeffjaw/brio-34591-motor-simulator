@@ -12,6 +12,7 @@ import {
   Package,
   Rewind,
   FastForward,
+  Sun,
 } from 'lucide-react';
 import { BrioModelDef, BrioSetDef, ExpansionPackJSON, MotorDirection } from './types/brio';
 import { BUILTIN_SETS } from './data/sets';
@@ -21,7 +22,7 @@ import {
   computeOwnedInventory,
   getTotalOwnedPieces,
 } from './utils/inventory';
-import { BrioViewport3D } from './components/BrioViewport3D';
+import { BrioViewport3D, LightingPreset } from './components/BrioViewport3D';
 import { StepGuide } from './components/StepGuide';
 import { ModelGallery } from './components/ModelGallery';
 import { InventoryManager } from './components/InventoryManager';
@@ -85,7 +86,21 @@ export default function App() {
   const [exploded, setExploded] = useState<boolean>(false);
   const [autoOrbit, setAutoOrbit] = useState<boolean>(false);
   const [soundOn, setSoundOn] = useState<boolean>(false);
+  const [lightingPreset, setLightingPreset] = useState<LightingPreset>('woodtable');
   const [resetSignal, setResetSignal] = useState<number>(0);
+
+  const cycleLightingPreset = () => {
+    setLightingPreset((cur) =>
+      cur === 'woodtable' ? 'studio' : cur === 'studio' ? 'gallery' : 'woodtable'
+    );
+  };
+
+  const lightingLabel =
+    lightingPreset === 'woodtable'
+      ? '原木桌'
+      : lightingPreset === 'studio'
+        ? '棚拍白'
+        : '暖展台';
 
   // Save user inventory & custom packs to localStorage
   useEffect(() => {
@@ -251,6 +266,15 @@ export default function App() {
               <div className="stage-tools-cluster">
                 <button
                   type="button"
+                  className="stage-tool-btn"
+                  onClick={cycleLightingPreset}
+                  title="切換打光與桌面場景（原木桌 / 棚拍白 / 暖展台）"
+                >
+                  <Sun size={15} />
+                  <span>{lightingLabel}</span>
+                </button>
+                <button
+                  type="button"
                   className={`stage-tool-btn ${exploded ? 'active' : ''}`}
                   onClick={() => setExploded((v) => !v)}
                   title="爆炸拆解視圖"
@@ -295,6 +319,7 @@ export default function App() {
               motorSpeed={motorSpeed}
               exploded={exploded}
               autoOrbit={autoOrbit}
+              lightingPreset={lightingPreset}
               resetSignal={resetSignal}
             />
 
